@@ -17,49 +17,49 @@ msgid "plugins.generic.pdfFlipbook.description"
 msgstr "حالت خواندن با ورق زدن صفحه برای PDF، در کنار نمایشگر سنتی."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "ورق زدن"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "باز کردن در حالت ورق زدن"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "صفحهٔ قبلی"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "صفحهٔ بعدی"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "نمایش به‌صورت PDF"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "در حال بارگذاری کتاب..."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "این PDF در حالت ورق زدن باز نشد."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "از"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "کوچک‌نمایی"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "بزرگ‌نمایی"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "تمام‌صفحه"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "این PDF دارای {n} صفحه است؛ حالت ورق زدن به {teto} محدود است. لطفاً از نمایشگر PDF استفاده کنید."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "این PDF دارای {pages} صفحه است؛ حالت ورق زدن به {limit} محدود است. لطفاً از نمایشگر PDF استفاده کنید."

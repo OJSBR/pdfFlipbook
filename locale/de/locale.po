@@ -14,38 +14,38 @@ msgstr "PDF-Blätterleser"
 msgid "plugins.generic.pdfFlipbook.description"
 msgstr "Blätter-Lesemodus für PDFs, neben der klassischen Anzeige."
 
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Blättern"
 
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Im Blättermodus öffnen"
 
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Vorherige Seite"
 
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Nächste Seite"
 
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Als PDF anzeigen"
 
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "Buch wird geladen …"
 
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "Dieses PDF konnte nicht im Blättermodus geöffnet werden."
 
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "von"
 
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Verkleinern"
 
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Vergrößern"
 
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Vollbild"
 
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "Dieses PDF hat {n} Seiten; der Blättermodus ist auf {teto} begrenzt. Bitte nutzen Sie die PDF-Anzeige."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "Dieses PDF hat {pages} Seiten; der Blättermodus ist auf {limit} begrenzt. Bitte nutzen Sie die PDF-Anzeige."

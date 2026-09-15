@@ -17,49 +17,49 @@ msgid "plugins.generic.pdfFlipbook.description"
 msgstr "PDF-ების ფურცვლის რეჟიმი ტრადიციულ მაყურებელთან ერთად."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "ფურცვლა"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "გახსნა ფურცვლის რეჟიმში"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "წინა გვერდი"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "შემდეგი გვერდი"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "ნახვა PDF-ად"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "მიმდინარეობს წიგნის ჩატვირთვა..."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "ამ PDF-ის გახსნა ფურცვლის რეჟიმში ვერ მოხერხდა."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "-დან"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "დაპატარავება"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "გადიდება"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "სრული ეკრანი"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "ამ PDF-ს აქვს {n} გვერდი; ფურცვლის რეჟიმი შეზღუდულია {teto}-ით. გამოიყენეთ PDF მაყურებელი."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "ამ PDF-ს აქვს {pages} გვერდი; ფურცვლის რეჟიმი შეზღუდულია {limit}-ით. გამოიყენეთ PDF მაყურებელი."

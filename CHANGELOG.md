@@ -6,6 +6,26 @@ version numbers follow the PKP four-part scheme used in `version.xml`.
 
 ## [Unreleased]
 
+## [0.4.0.0] - 2026-09-15
+
+### Security
+- PDF.js is called with `isEvalSupported: false`, closing CVE-2024-4367 (script run from a
+  crafted font) for the PDF.js 3.11.174 shipped with the plugin.
+
+### Changed
+- The query parameter is now `reader=flipbook`; `leitor=folhear` from earlier releases still
+  opens the flipbook, so shared links keep working.
+- Locale keys, identifiers, comments and tests are in English; translations kept their text.
+- The button script and stylesheet are files added to the book page; the reader page reads its
+  configuration from data attributes and keeps the core `Templates::Common::Footer::PageFooter`
+  hook. No inline script or style is left.
+- Every URL and every translation in an attribute of the templates is escaped.
+- Hook callbacks are first-class callables returning `Hook::CONTINUE` / `Hook::ABORT`; nothing
+  is registered while the site is under maintenance; the unused `settings.xml` is gone.
+- PDF.js and StPageFlip moved to `lib/`.
+- Tests: PHPUnit on `PKPTestCase` with the standard suite; Cypress runs in PKP's continuous
+  integration on OMP; tests are no longer part of the release package.
+
 ## [0.3.0.3] - 2026-08-30
 
 ### Fixed
@@ -54,8 +74,9 @@ version numbers follow the PKP four-part scheme used in `version.xml`.
 - Unit tests covering the rule that decides when the plugin takes over the
   request and locale integrity across all 38 locales.
 
-[Unreleased]: https://github.com/OJSBR/pdfFlipbookOmp/compare/0.3.0.3-omp3.5...stable-3_5_0
-[0.3.0.3]: https://github.com/OJSBR/pdfFlipbookOmp/releases/tag/0.3.0.3-omp3.5
-[0.3.0.2]: https://github.com/OJSBR/pdfFlipbookOmp/releases/tag/0.3.0.2-omp3.5
-[0.3.0.1]: https://github.com/OJSBR/pdfFlipbookOmp/releases/tag/0.3.0.1-omp3.5
-[0.3.0.0]: https://github.com/OJSBR/pdfFlipbookOmp/releases/tag/0.3.0.0-omp3.5
+[Unreleased]: https://github.com/OJSBR/pdfFlipbook/compare/0.4.0.0-omp3.5...stable-3_5_0
+[0.4.0.0]: https://github.com/OJSBR/pdfFlipbook/releases/tag/0.4.0.0-omp3.5
+[0.3.0.3]: https://github.com/OJSBR/pdfFlipbook/releases/tag/0.3.0.3-omp3.5
+[0.3.0.2]: https://github.com/OJSBR/pdfFlipbook/releases/tag/0.3.0.2-omp3.5
+[0.3.0.1]: https://github.com/OJSBR/pdfFlipbook/releases/tag/0.3.0.1-omp3.5
+[0.3.0.0]: https://github.com/OJSBR/pdfFlipbook/releases/tag/0.3.0.0-omp3.5

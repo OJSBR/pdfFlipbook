@@ -14,38 +14,38 @@ msgstr "Lector de hojeo para PDF"
 msgid "plugins.generic.pdfFlipbook.description"
 msgstr "Modo de lectura con paso de páginas para PDF, junto al visor tradicional."
 
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Hojear"
 
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Abrir en modo de paso de páginas"
 
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Página anterior"
 
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Página siguiente"
 
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Ver como PDF"
 
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "Cargando el libro..."
 
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "No se ha podido abrir este PDF en modo de paso de páginas."
 
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "de"
 
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Reducir"
 
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Ampliar"
 
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Pantalla completa"
 
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "Este PDF tiene {n} páginas; el modo de paso de páginas está limitado a {teto}. Use el visor de PDF."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "Este PDF tiene {pages} páginas; el modo de paso de páginas está limitado a {limit}. Use el visor de PDF."

@@ -17,49 +17,49 @@ msgid "plugins.generic.pdfFlipbook.description"
 msgstr "Mode baca balik halaman untuk PDF, berdampingan dengan penampil tradisional."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Balik halaman"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Buka dalam mode balik halaman"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Halaman sebelumnya"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Halaman berikutnya"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Lihat sebagai PDF"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "Memuat buku..."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "PDF ini tidak dapat dibuka dalam mode balik halaman."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "dari"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Perkecil"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Perbesar"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Layar penuh"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "PDF ini memiliki {n} halaman; mode balik halaman dibatasi hingga {teto}. Gunakan penampil PDF."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "PDF ini memiliki {pages} halaman; mode balik halaman dibatasi hingga {limit}. Gunakan penampil PDF."

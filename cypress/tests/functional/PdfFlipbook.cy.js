@@ -1,118 +1,171 @@
 /**
  * @file cypress/tests/functional/PdfFlipbook.cy.js
  *
- * Copyright (c) 2026 OJSBR (https://ojsbr.com.br)
- * Distributed under the GNU GPL v3.
+ * Copyright (c) 2026 OJSBR (https://ojsbr.com)
+ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
- * Roda contra o conjunto de dados de teste da PKP por padrao. Para apontar para
- * outra instalacao, passe as variaveis:
- *   npx cypress run --spec 'plugins/generic/pdfFlipbook/cypress/tests/functional/*.cy.js' \
- *     --env contextPath=minhaeditora,adminUsername=admin,adminPassword=senha
+ * Functional tests on OMP.
+ *
+ * Parameters (--env): contextPath, adminUser, adminPassword (captcha on login
+ * must be off for the run). The defaults match the data set of PKP's
+ * continuous integration, and the first test enables the plugin when it is off.
+ *
+ * The reader tests also need pdfBookPage: the path, from the site root, of a
+ * book page with an available PDF format (for example
+ * index.php/press/catalog/book/1). They are skipped without it.
  */
 
-describe('pdfFlipbook plugin tests', function () {
-	const contexto = Cypress.env('contextPath') || 'publicknowledge';
-	const usuario = Cypress.env('adminUsername') || 'admin';
-	const senha = Cypress.env('adminPassword') || 'admin';
-	const LIMITE = 10;   // quantos livros do catalogo abrir procurando um PDF
+describe('PDF Flipbook plugin', function() {
+	const contextPath = Cypress.env('contextPath') || 'publicknowledge';
+	const adminUser = Cypress.env('adminUser') || 'admin';
+	const adminPassword = Cypress.env('adminPassword') || 'admin';
+	const pdfBookPage = Cypress.env('pdfBookPage');
 
-	it('Enables the plugin', function () {
-		cy.login(usuario, senha, contexto);
+	// ---- OJSBR spec helpers (padrão v2): work on OJS/OMP 3.3, 3.4 and 3.5 and in PKP's CI ----
 
-		abrirGradeDePlugins();
+	const pageUrl = (path) => '/index.php/' + contextPath + (path ? '/' + path : '');
 
-		// Idempotente de proposito: a suite precisa poder rodar duas vezes seguidas
-		// sem que a segunda execucao DESLIGUE o plugin que a primeira ligou.
-		cy.get('input[id^="select-cell-pdfflipbookplugin-enabled"]').as('ligar');
-		cy.get('@ligar').then(($el) => {
-			if (!$el.is(':checked')) {
-				cy.get('@ligar').click();
-				cy.get('div:contains(\'The plugin "PDF Flipbook" has been enabled.\')');
-				cy.waitJQuery();
+	// Same as PKP's cy.waitJQuery(), which the support files of OJS 3.3 test sites may lack.
+	// The Plugins tab can keep requests open for a while (the plugin gallery), hence the timeout.
+	const waitJQuery = () => cy.window().its('jQuery.active', {timeout: 60000}).should('eq', 0);
+
+	// Requests carry the browser's User-Agent: OJS 3.3 drops a session whose agent changes.
+	const request = (options) => cy.window({log: false}).then((win) => cy.request(Object.assign(
+		typeof options === 'string' ? {url: options} : options,
+		{headers: Object.assign({'User-Agent': win.navigator.userAgent}, (typeof options === 'string' ? {} : options.headers) || {})}
+	)));
+
+	// Signs in through requests (the login page can re-render while it is typed into), then
+	// falls back to the form when the session did not stick (OJS 3.3 cookie handling).
+	const login = (username, password) => {
+		cy.clearCookies();
+		request(pageUrl('login')).then((response) => {
+			const token = /name="csrfToken" value="([^"]+)"/.exec(response.body)[1];
+			// The form posts to the URL with the language: a redirect would turn the POST into a GET.
+			const action = /<form[^>]*id="login"[^>]*action="([^"]+)"/.exec(response.body)[1];
+			request({method: 'POST', url: action, form: true, body: {csrfToken: token, username: username, password: password}, log: false});
+		});
+		cy.visit(pageUrl('submissions') + '?reload=' + Date.now());
+		cy.get('body').then(($body) => {
+			if ($body.find('form#login').length) {
+				cy.get('form#login input[name="username"]').type(username, {delay: 0});
+				cy.get('form#login input[name="password"]').type(password, {delay: 0, log: false});
+				cy.get('form#login').submit();
+				cy.get('form#login', {timeout: 30000}).should('not.exist');
 			}
 		});
-		cy.reload();
-		abrirGradeDePlugins();
-		cy.get('input[id^="select-cell-pdfflipbookplugin-enabled"]').should('be.checked');
-	});
+	};
 
-	it('Offers the flipbook next to the ordinary PDF link and renders pages', function () {
-		abrirLivroCom('a.flip_open_btn', 'a PDF publication format', () => {
-			// O botao e irmao do link de PDF, nao um substituto: o leitor escolhe.
-			cy.get('a.flip_open_btn').should('have.length.at.least', 1);
-			cy.get('a[href*="/catalog/view/"]').should('have.length.at.least', 1);
-
-			cy.get('a.flip_open_btn').first().click();
-
-			cy.get('body').should('have.class', 'pdf_flipbook');
-			cy.get('.flip_area').should('be.visible');
-			// O contador so sai de "—" depois que o PDF.js abriu o documento e a
-			// primeira folha foi desenhada; e o sinal mais barato de que renderizou.
-			cy.get('#flip_pos', {timeout: 60000}).should('not.contain', '—');
-			cy.get('#flip_book .stf__item', {timeout: 60000}).should('have.length.at.least', 1);
-
-			// O modo PDF tradicional continua a um clique de distancia.
-			cy.get('a.flip_link').should('have.attr', 'href').and('contain', '/catalog/view/');
-		});
-	});
-
-	it('Navigates, zooms and returns to the book page', function () {
-		abrirLivroCom('a.flip_open_btn', 'a PDF publication format', () => {
-			cy.get('a.flip_open_btn').first().click();
-			cy.get('#flip_pos', {timeout: 60000}).should('not.contain', '—');
-
-			cy.get('#flip_pos').invoke('text').then((inicio) => {
-				cy.get('#flip_next').click();
-				cy.get('#flip_pos').should('not.have.text', inicio);
-				cy.get('#flip_prev').click();
-				cy.get('#flip_pos').should('have.text', inicio);
-			});
-
-			// O zoom desmonta e remonta o StPageFlip; ja quebrou aqui uma vez,
-			// remontando num no orfao e deixando a tela em branco SEM erro no console.
-			cy.get('#flip_zoom_in').click();
-			cy.get('#flip_zoom_nivel').should('not.have.text', '100%');
-			cy.get('#flip_book .stf__item', {timeout: 60000}).should('have.length.at.least', 1);
-			cy.get('#flip_zoom_out').click();
-			cy.get('#flip_zoom_nivel').should('have.text', '100%');
-
-			cy.get('header.header_viewable_file a.return').click();
-			cy.url().should('contain', '/catalog/book/');
-		});
-	});
-
-	/**
-	 * Leva ate a grade de plugins. Precisa ser chamado DE NOVO depois de cada
-	 * reload: a pagina volta para a aba Appearance, e o conteudo das outras abas
-	 * continua no DOM, apenas escondido — entao o seletor da grade ainda encontra
-	 * o elemento e o clique nao faz nada, sem erro nenhum.
-	 */
-	function abrirGradeDePlugins() {
-		cy.get('nav').contains('Settings').click();
-		// Ensure submenu item click despite animation
-		cy.get('nav').contains('Website').click({force: true});
-		cy.get('button[id="plugins-button"]').click();
-	}
-
-	/**
-	 * Abre o primeiro livro do catalogo que satisfaz o seletor. Percorrer o
-	 * catalogo em vez de cravar um id mantem a suite util em qualquer base:
-	 * o conjunto da PKP muda de versao para versao.
-	 */
-	function abrirLivroCom(seletor, descricao, aoAchar) {
-		cy.visit('index.php/' + contexto + '/en/catalog');
-		cy.get('a[href*="/catalog/book/"]').then(($as) => {
-			const livros = Cypress._.uniq([...$as].map((a) => a.getAttribute('href')));
-			const teto = Math.min(livros.length, LIMITE);
-			if (livros.length > LIMITE) {
-				cy.log(`catalogo com ${livros.length} livros; olhando so os ${LIMITE} primeiros`);
+	// REST API calls made from the page itself, so they carry the browser's own session.
+	const api = (path, options = {}) => cy.window({log: false}).then((win) => cy.wrap(
+		win.fetch(path, Object.assign({credentials: 'same-origin'}, options)).then((response) => {
+			if (!response.ok) {
+				return response.text().then((text) => {
+					throw new Error(path + ' answered ' + response.status + ': ' + text.slice(0, 300));
+				});
 			}
-			const tentar = (i) => {
-				expect(i, `catalog has a book with ${descricao} among the first ${teto}`).to.be.lessThan(teto);
-				cy.visit(livros[i]);
-				cy.get('body').then(($b) => ($b.find(seletor).length ? aoAchar() : tentar(i + 1)));
-			};
-			tentar(0);
+			return response.json();
+		}),
+		{log: false, timeout: 30000}
+	));
+
+	// The website settings page on its Plugins tab (a new query string forces a load). Load it
+	// once per test: loading it again while its plugin gallery request is pending stalls the
+	// web server of PKP's CI; API calls and settings modals work on the page already open.
+	const openPluginsTab = () => {
+		cy.visit(pageUrl('management/settings/website') + '?reload=' + Date.now() + '#plugins');
+		cy.get('button[id="plugins-button"]', {timeout: 60000}).click();
+		cy.get('button[id="plugins-button"]').should('have.attr', 'aria-selected', 'true');
+		waitJQuery();
+	};
+
+	// Enables the plugin in the grid when it is off (never turns it off).
+	const enablePlugin = (rowName) => {
+		cy.get('input[id^="select-cell-' + rowName + '-enabled"]', {timeout: 30000}).then(($checkbox) => {
+			if (!$checkbox.is(':checked')) {
+				cy.wrap($checkbox).click();
+				waitJQuery();
+			}
 		});
-	}
+		cy.get('input[id^="select-cell-' + rowName + '-enabled"]').should('be.checked');
+	};
+
+	// Opens the settings modal from the grid, without reloading the page: a reload right
+	// after saving can stall the web server of PKP's CI. The form is fetched each time.
+	const openPluginSettings = (rowName, formSelector) => {
+		cy.get('a[id*="-row-' + rowName + '-settings-button-"]', {timeout: 30000}).then(($link) => {
+			if (!$link.is(':visible')) {
+				cy.get('tr[id$="-row-' + rowName + '"] a.show_extras').first().click();
+			}
+		});
+		// The grid may still be animating the extras row: the link is clicked once it exists.
+		cy.get('a[id*="-row-' + rowName + '-settings-button-"]').first().click({force: true});
+		waitJQuery();
+		cy.window().should((win) => {
+			expect(win.jQuery(formSelector).data('pkp.handler')).to.exist;
+		});
+	};
+
+	// ---- end of helpers ----
+
+	const openBookPage = () => cy.visit('/' + pdfBookPage.replace(/^\//, ''));
+
+	// The counter only leaves the dash once PDF.js opened the document and the first sheet was drawn.
+	const waitForPages = () => {
+		cy.get('body').should('have.class', 'pdf_flipbook');
+		cy.get('#flip_pos', {timeout: 60000}).should('not.contain', '\u2014');
+		cy.get('#flip_book .stf__item', {timeout: 60000}).should('have.length.at.least', 1);
+	};
+
+	it('Enables the plugin', function() {
+		login(adminUser, adminPassword);
+		openPluginsTab();
+		enablePlugin('pdfflipbookplugin');
+	});
+
+	(pdfBookPage ? it : it.skip)('Offers the flipbook next to the ordinary PDF link and renders pages', function() {
+		openBookPage();
+		// The button sits next to the PDF link, it does not replace it: the reader chooses.
+		cy.get('a.flip_open_btn').should('have.length.at.least', 1);
+		cy.get('a[href*="/catalog/view/"]').should('have.length.at.least', 1);
+		cy.get('a.flip_open_btn').first().should('have.attr', 'href').and('contain', 'reader=flipbook');
+		cy.get('a.flip_open_btn').first().click();
+
+		waitForPages();
+		cy.get('.flip_area').should('be.visible');
+		// The core PDF viewer stays one click away.
+		cy.get('a.flip_link').should('have.attr', 'href').and('contain', '/catalog/view/').and('not.contain', 'reader=');
+	});
+
+	(pdfBookPage ? it : it.skip)('Navigates, zooms and returns to the book page', function() {
+		openBookPage();
+		cy.get('a.flip_open_btn').first().click();
+		waitForPages();
+
+		cy.get('#flip_pos').invoke('text').then((start) => {
+			cy.get('#flip_next').click();
+			cy.get('#flip_pos').should('not.have.text', start);
+			cy.get('#flip_prev').click();
+			cy.get('#flip_pos').should('have.text', start);
+		});
+
+		// Zoom destroys and rebuilds StPageFlip; it once rebuilt into an orphan node and
+		// left the screen blank with no error in the console.
+		cy.get('#flip_zoom_in').click();
+		cy.get('#flip_zoom_level').should('not.have.text', '100%');
+		cy.get('#flip_book .stf__item', {timeout: 60000}).should('have.length.at.least', 1);
+		cy.get('#flip_zoom_out').click();
+		cy.get('#flip_zoom_level').should('have.text', '100%');
+
+		cy.get('header.header_viewable_file a.return').click();
+		cy.url().should('contain', '/catalog/book/');
+	});
+
+	(pdfBookPage ? it : it.skip)('Still opens links shared from earlier releases', function() {
+		openBookPage();
+		cy.get('a.flip_open_btn').first().invoke('attr', 'href').then((href) => {
+			cy.visit(href.replace('reader=flipbook', 'leitor=folhear'));
+			waitForPages();
+		});
+	});
 });

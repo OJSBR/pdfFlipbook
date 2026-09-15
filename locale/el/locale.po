@@ -17,49 +17,49 @@ msgid "plugins.generic.pdfFlipbook.description"
 msgstr "Λειτουργία ανάγνωσης PDF με ξεφύλλισμα σελίδων, δίπλα στον παραδοσιακό προβολέα."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Ξεφύλλισμα"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Άνοιγμα σε λειτουργία ξεφυλλίσματος"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Προηγούμενη σελίδα"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Επόμενη σελίδα"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Προβολή ως PDF"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "Φόρτωση του βιβλίου..."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "Δεν ήταν δυνατό το άνοιγμα αυτού του PDF σε λειτουργία ξεφυλλίσματος."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "από"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Σμίκρυνση"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Μεγέθυνση"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Πλήρης οθόνη"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "Αυτό το PDF έχει {n} σελίδες· η λειτουργία ξεφυλλίσματος περιορίζεται σε {teto}. Χρησιμοποιήστε τον προβολέα PDF."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "Αυτό το PDF έχει {pages} σελίδες· η λειτουργία ξεφυλλίσματος περιορίζεται σε {limit}. Χρησιμοποιήστε τον προβολέα PDF."

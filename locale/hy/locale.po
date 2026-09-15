@@ -17,49 +17,49 @@ msgid "plugins.generic.pdfFlipbook.description"
 msgstr "PDF-երի համար էջերը թերթելու ընթերցման ռեժիմ՝ ավանդական դիտիչի կողքին."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Թերթել"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Բացել թերթելու ռեժիմում"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Նախորդ էջ"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Հաջորդ էջ"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Դիտել որպես PDF"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "Գիրքը բեռնվում է..."
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "Այս PDF-ը չհաջողվեց բացել թերթելու ռեժիմում։"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "-ից"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Փոքրացնել"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Մեծացնել"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Լիաէկրան"
 
 #, fuzzy
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "Այս PDF-ը ունի {n} էջ; թերթելու ռեժիմը սահմանափակված է {teto}-ով։ Օգտագործեք PDF դիտիչը։"
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "Այս PDF-ը ունի {pages} էջ; թերթելու ռեժիմը սահմանափակված է {limit}-ով։ Օգտագործեք PDF դիտիչը։"

@@ -14,38 +14,38 @@ msgstr "Lector de folleado para PDF"
 msgid "plugins.generic.pdfFlipbook.description"
 msgstr "Modo de lectura con folleado para PDF, ao carón do visor tradicional."
 
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Follear"
 
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Abrir en modo folleado"
 
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Páxina anterior"
 
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Páxina seguinte"
 
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Ver como PDF"
 
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "Cargando o libro..."
 
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "Non foi posible abrir este PDF en modo folleado."
 
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "de"
 
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Reducir"
 
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Ampliar"
 
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Pantalla completa"
 
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "Este PDF ten {n} páxinas; o modo folleado está limitado a {teto}. Use o visor de PDF."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "Este PDF ten {pages} páxinas; o modo folleado está limitado a {limit}. Use o visor de PDF."

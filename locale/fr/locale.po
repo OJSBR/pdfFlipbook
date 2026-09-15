@@ -14,38 +14,38 @@ msgstr "Lecteur feuilletable de PDF"
 msgid "plugins.generic.pdfFlipbook.description"
 msgstr "Mode de lecture feuilletable pour les PDF, à côté de la visionneuse classique."
 
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Feuilleter"
 
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Ouvrir en mode feuilletage"
 
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Page précédente"
 
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Page suivante"
 
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Voir en PDF"
 
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "Chargement du livre..."
 
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "Ce PDF n'a pas pu être ouvert en mode feuilletage."
 
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "sur"
 
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Réduire"
 
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Agrandir"
 
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Plein écran"
 
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "Ce PDF compte {n} pages ; le mode feuilletage est limité à {teto}. Utilisez la visionneuse PDF."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "Ce PDF compte {pages} pages ; le mode feuilletage est limité à {limit}. Utilisez la visionneuse PDF."

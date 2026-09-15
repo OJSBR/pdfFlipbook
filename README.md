@@ -1,10 +1,10 @@
 # pdfFlipbook — OMP plugin
 
 [![OMP](https://img.shields.io/badge/OMP-3.5-brightgreen)](https://pkp.sfu.ca/omp/)
-[![Version](https://img.shields.io/badge/version-0.3.0.3-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-0.4.0.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OMP 3.5](https://github.com/OJSBR/pdfFlipbookOmp/releases/download/0.3.0.3-omp3.5/pdfFlipbook-0.3.0.3-omp3.5.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OMP 3.5](https://github.com/OJSBR/pdfFlipbook/releases/download/0.4.0.0-omp3.5/pdfFlipbook-0.4.0.0-omp3.5.tar.gz) — or browse all [Releases](../../releases).
 
 **▶️ Live demo:** [Editora UEMG — book with a PDF format](https://ebooks.editora.uemg.br/editora/pt_BR/catalog/book/1)
 
@@ -12,14 +12,14 @@ A **page-turning** reading mode for PDF monographs, sitting **beside** the nativ
 viewer instead of replacing it: the reader gets a *Flip through* button on the book page
 and a full-viewport flipbook, and can go back to the ordinary PDF at any time.
 
-> **Developed and maintained by [OJSBR](https://ojsbr.com.br).** See the
+> **Developed and maintained by [OJSBR](https://ojsbr.com).** See the
 > [Credits & authorship](#credits--authorship) section below.
 
 ## Compatibility & branches
 
 | Application | Version | Branch | Plugin release |
 |-------------|---------|--------|----------------|
-| OMP | 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 0.3.0.3 |
+| OMP | 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 0.4.0.0 |
 
 ## What it does
 
@@ -44,14 +44,16 @@ None. The plugin has no settings: it adds a button and answers one extra paramet
 
 ## How it works (technical)
 
-**Coexistence.** The same reader URL serves both modes; the `leitor=folhear` parameter
-decides. The plugin registers on `CatalogBookHandler::view` at **normal** sequence — that
-is, *before* `pdfJsViewer`, which registers late — and returns `true` only when it really
-takes over. Without the parameter it does nothing and the native viewer runs untouched.
+**Coexistence.** The same reader URL serves both modes; the `reader=flipbook` parameter
+decides (`leitor=folhear`, the parameter of releases before 0.4.0.0, still works). The plugin
+registers on `CatalogBookHandler::view` at **normal** sequence — that is, *before*
+`pdfJsViewer`, which registers late — and aborts the hook only when it really takes over. Without the parameter it does nothing and the native viewer runs untouched.
 No core patching, and the PKP plugin stays enabled.
 
 **Rendering.** StPageFlip does not read PDF. PDF.js rasterises each page to a canvas and
-StPageFlip mounts those as sheets. Both libraries are **vendored** — no CDN.
+StPageFlip mounts those as sheets. Both libraries are **vendored** in `lib/` — no CDN:
+PDF.js 3.11.174 and StPageFlip. PDF.js is always called with `isEvalSupported: false`, which
+closes CVE-2024-4367 (script run from a crafted font) for that version.
 
 **Memory.** Pages are drawn on demand (current spread ± 2) and the canvas cache is capped
 at 14 sheets; evicted pages release their bitmap. Empty `div`s are cheap, rasterised
@@ -71,42 +73,46 @@ and points at the PDF viewer.
 
 ## Tests
 
-PHPUnit, in the PKP `ApplicationPlugins` suite:
+- **PHPUnit** (`tests/*Test.php`, on `PKP\tests\PKPTestCase`, 20 tests): when the flipbook takes
+  over (only a PDF, only with the parameter, never EPUB, audio or an empty type), links with the
+  parameter of earlier releases, the reader page (core footer hook kept, no inline script, every
+  URL escaped), PDF.js never evaluating code from the file, the plugin class against the installed
+  PKP, the 38 translations and the templates. From the installation root:
 
-```bash
-cd lib/pkp/tests
-php ../lib/vendor/bin/phpunit --no-coverage -c phpunit.xml \
-  /absolute/path/to/plugins/generic/pdfFlipbook/tests
-```
+  ```bash
+  lib/pkp/lib/vendor/bin/phpunit --configuration lib/pkp/tests/phpunit.xml --no-coverage "$PWD/plugins/generic/pdfFlipbook/tests"
+  ```
 
-6 tests / 638 assertions covering the dispatch rule (`assumeArquivo`) — only PDF, only
-with the parameter present, never EPUB, audio or an empty type — and locale integrity:
-every locale carrying every key with no empty value, no legacy locale codes, and every
-key used in a template present in `locale/en`, since in 3.5 a missing key renders as
-`##key##` instead of falling back to English.
+- **Cypress** (`cypress/tests/functional/PdfFlipbook.cy.js`, run by
+  [pkp-github-actions](https://github.com/pkp/pkp-github-actions) on OMP on every push): enables
+  the plugin. With `pdfBookPage` (the path of a book page with an available PDF format) it also
+  checks the button **next to** the ordinary PDF link, pages actually rendering, navigation, zoom
+  (it destroys and rebuilds StPageFlip, which once left a blank screen with no console error), the
+  way back, and a link with `leitor=folhear`. Those fail with the hook off.
 
-Cypress, from the installation root:
+  ```bash
+  npx cypress run --config specPattern='plugins/generic/pdfFlipbook/cypress/tests/functional/*.cy.js' \
+    --env contextPath=<press>,adminUser=<user>,adminPassword=<password>,pdfBookPage=index.php/<press>/catalog/book/1
+  ```
 
-```bash
-npx cypress run \
-  --config specPattern='plugins/generic/pdfFlipbook/cypress/tests/functional/*.cy.js' \
-  --env contextPath=mypress,adminUsername=admin,adminPassword=secret
-```
+- Verified on OMP 3.5.0.3 with a published book.
 
-3 specs: enabling the plugin, the flipbook button appearing **next to** the ordinary PDF
-link (never replacing it) and the pages actually rendering, and navigation, zoom and the
-way back to the book page. The zoom assertion exists because zooming destroys and rebuilds
-the StPageFlip instance — a bug once remounted it into an orphan node and left the screen
-blank with no console error at all.
+Tests are kept in the repository and are not part of the release package.
 
 ## Credits & authorship
 
-- **OJSBR** — https://ojsbr.com.br — plugin design, implementation and maintenance.
+- **OJSBR** — https://ojsbr.com — plugin design, implementation and maintenance.
 - **[StPageFlip](https://github.com/Nodlik/StPageFlip)** by **Nodlik** — MIT — the
   page-turn engine.
 - **[PDF.js](https://github.com/mozilla/pdf.js)** by **Mozilla** — Apache 2.0 — PDF
   rasterisation.
 - **Public Knowledge Project (PKP)** — Open Monograph Press and the plugin API.
+
+## AI use
+
+Generative AI (Claude, by Anthropic) was used to write and run tests, improve the code and bring
+it in line with PKP standards. Every change is reviewed and tested by OJSBR, which is responsible
+for the published releases.
 
 ## Contributing
 
@@ -133,7 +139,7 @@ flipbook em tela cheia, e pode voltar ao PDF comum a qualquer momento.
 
 | Aplicação | Versão | Branch | Release do plugin |
 |-----------|--------|--------|-------------------|
-| OMP | 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 0.3.0.3 |
+| OMP | 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 0.4.0.0 |
 
 ### O que faz
 
@@ -158,13 +164,15 @@ Nenhuma. O plugin não tem configurações: acrescenta um botão e responde a um
 ### Como funciona (técnico)
 
 **Convivência.** O mesmo endereço serve os dois modos; quem decide é o parâmetro
-`leitor=folhear`. O plugin se registra no hook `CatalogBookHandler::view` em sequência
-**normal** — antes do `pdfJsViewer`, que é tardio — e só devolve `true` quando realmente
-assume. Sem o parâmetro, não faz nada e o visualizador nativo segue intacto. Sem patch no
+`reader=flipbook` (o `leitor=folhear` das versões anteriores à 0.4.0.0 continua valendo). O
+plugin se registra no hook `CatalogBookHandler::view` em sequência **normal** — antes do
+`pdfJsViewer`, que é tardio — e só interrompe o hook quando realmente assume. Sem o parâmetro, não faz nada e o visualizador nativo segue intacto. Sem patch no
 núcleo e sem desligar o plugin do PKP.
 
 **Renderização.** O StPageFlip não lê PDF: o PDF.js rasteriza cada página em canvas e o
-StPageFlip monta as folhas. As duas bibliotecas são **vendorizadas**, sem CDN.
+StPageFlip monta as folhas. As duas bibliotecas são **vendorizadas** em `lib/`, sem CDN: PDF.js
+3.11.174 e StPageFlip. O PDF.js é sempre chamado com `isEvalSupported: false`, o que fecha a
+CVE-2024-4367 (script executado a partir de fonte forjada) nessa versão.
 
 **Memória.** As páginas são desenhadas sob demanda (a dupla atual ± 2) e o cache de canvas
 tem teto de 14 folhas, liberando o bitmap das descartadas. `div` vazia é barata; página
@@ -184,38 +192,32 @@ aponta o visualizador de PDF.
 
 ### Testes
 
-PHPUnit, na suíte `ApplicationPlugins` da PKP:
+PHPUnit em `tests/` (sobre `PKP\tests\PKPTestCase`, 20 testes) e Cypress em
+`cypress/tests/functional/` (rodado pelo [pkp-github-actions](https://github.com/pkp/pkp-github-actions)
+no OMP a cada push), com os comandos da seção em inglês. A suíte cobre quando o folhear assume o
+arquivo, os links com o parâmetro das versões anteriores, a página do leitor (hook de rodapé do
+núcleo, nenhum script inline, URLs escapadas), o PDF.js sem executar código do arquivo, a classe do
+plugin contra o PKP instalado, as 38 traduções e os templates. Com `pdfBookPage`, o Cypress confere o
+botão ao lado do link de PDF, as páginas desenhadas, a navegação, o zoom e o link de voltar.
 
-```bash
-cd lib/pkp/tests
-php ../lib/vendor/bin/phpunit --no-coverage -c phpunit.xml \
-  /caminho/absoluto/plugins/generic/pdfFlipbook/tests
-```
+Verificado no OMP 3.5.0.3 com um livro publicado.
 
-6 testes / 638 asserções cobrindo a regra de despacho (`assumeArquivo`) e a integridade
-dos 38 locales, inclusive toda chave usada em template existir no `locale/en`.
-
-Cypress, a partir da raiz da instalação:
-
-```bash
-npx cypress run \
-  --config specPattern='plugins/generic/pdfFlipbook/cypress/tests/functional/*.cy.js' \
-  --env contextPath=minhaeditora,adminUsername=admin,adminPassword=senha
-```
-
-3 specs: ligar o plugin, o botão aparecer **ao lado** do link de PDF (nunca no lugar dele)
-com as páginas realmente renderizando, e a navegação, o zoom e a volta para a página do livro.
-O teste de zoom existe porque o zoom desmonta e remonta o StPageFlip — um bug já remontou
-num nó órfão e deixou a tela em branco sem erro nenhum no console.
+Os testes ficam no repositório e não fazem parte do pacote da release.
 
 ### Créditos e autoria
 
-- **OJSBR** — https://ojsbr.com.br — concepção, implementação e manutenção.
+- **OJSBR** — https://ojsbr.com — concepção, implementação e manutenção.
 - **[StPageFlip](https://github.com/Nodlik/StPageFlip)**, de **Nodlik** — MIT — o motor de
   virada de página.
 - **[PDF.js](https://github.com/mozilla/pdf.js)**, da **Mozilla** — Apache 2.0 — a
   rasterização do PDF.
 - **Public Knowledge Project (PKP)** — o Open Monograph Press e a API de plugins.
+
+### Uso de IA
+
+Foi usada IA generativa (Claude, da Anthropic) para escrever e rodar testes, melhorar o código e
+alinhá-lo aos padrões da PKP. Toda mudança é revisada e testada pela OJSBR, que responde pelas
+releases publicadas.
 
 ### Licença
 

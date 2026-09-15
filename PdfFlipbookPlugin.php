@@ -3,21 +3,21 @@
 /**
  * @file plugins/generic/pdfFlipbook/PdfFlipbookPlugin.php
  *
- * Copyright (c) 2026 OJSBR (https://ojsbr.com.br)
- * Distributed under the GNU GPL v3.
+ * Copyright (c) 2026 OJSBR (https://ojsbr.com)
+ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
  *
  * @class PdfFlipbookPlugin
  *
- * @brief Leitura de PDF em modo "folhear" (flipbook), com StPageFlip + PDF.js.
+ * @brief Page-turning (flipbook) reading of PDF files, with StPageFlip and PDF.js.
  *
- *   Convive com o visualizador de PDF nativo em vez de substitui-lo: o mesmo
- *   endereco do leitor responde nos dois modos e o que decide e o parametro
- *   `leitor=folhear`. Sem ele, este plugin nao faz nada e o pdfJsViewer segue
- *   normal — por isso ele se registra ANTES (sequencia normal) do pdfJsViewer
- *   (SEQUENCE_LATE) e so devolve true quando realmente assume a renderizacao.
+ * It lives next to the core PDF viewer instead of replacing it: the same reader
+ * address answers in both modes, and the reader=flipbook query parameter decides.
+ * Without it this plugin does nothing and the pdfJsViewer works as usual, which
+ * is why the hook is added with the normal sequence, before pdfJsViewer
+ * (SEQUENCE_LATE), and only aborts when the plugin really takes over.
  *
- *   O flipbook desenha as paginas em canvas: nao tem selecao de texto, busca
- *   nem leitura por leitor de tela. Ele e uma alternativa, nunca o padrao.
+ * The flipbook draws pages on canvas: no text selection, search or screen reader
+ * access. It is an alternative, never the default.
  */
 
 namespace APP\plugins\generic\pdfFlipbook;
@@ -29,78 +29,115 @@ use PKP\plugins\Hook;
 
 class PdfFlipbookPlugin extends GenericPlugin
 {
-    public const PARAM = 'leitor';
-    public const MODO = 'folhear';
+    /** Query parameter and value that ask for the flipbook. */
+    public const PARAM = 'reader';
+    public const MODE = 'flipbook';
 
-    public function register($category, $path, $mainContextId = null)
+    /** The parameter of releases before 0.4.0.0, still honoured so shared links keep working. */
+    public const LEGACY_PARAM = 'leitor';
+    public const LEGACY_MODE = 'folhear';
+
+    /** Template of the public book page, which also shows chapter pages. */
+    private const BOOK_TEMPLATE = 'frontend/pages/book.tpl';
+
+    /**
+     * Register the plugin and, where it is enabled, its hooks.
+     *
+     * @param string $category
+     * @param string $path
+     * @param null|int $mainContextId
+     */
+    public function register($category, $path, $mainContextId = null): bool
     {
-        if (!parent::register($category, $path, $mainContextId)) {
-            return false;
+        $success = parent::register($category, $path, $mainContextId);
+        // Only reader-facing requests of a press reach these hooks.
+        if (!$success || Application::isUnderMaintenance() || !$this->getEnabled($mainContextId)) {
+            return $success;
         }
-        if ($this->getEnabled($mainContextId)) {
-            // Sequencia normal: roda antes do pdfJsViewer, que e SEQUENCE_LATE.
-            Hook::add('CatalogBookHandler::view', [$this, 'viewCallback']);
-            // Botao "Folhear" ao lado de cada link de PDF.
-            //
-            // Sao DOIS ganchos porque o OMP tem duas paginas de leitura e cada uma
-            // chama os seus: a pagina do livro dispara Templates::Catalog::Book::*,
-            // e a pagina propria do capitulo (quando "Ativar a pagina do capitulo"
-            // esta ligada) dispara Templates::Catalog::Chapter::*. Registrando so o
-            // primeiro, o botao sumia justamente na pagina do capitulo — que e onde
-            // o leitor chega quando o livro tem capitulos.
-            //
-            // Nao ha risco de injetar duas vezes: os ganchos nao coexistem na mesma
-            // requisicao, e o proprio script marca cada link com data-flip-done.
-            Hook::add('Templates::Catalog::Book::Details', [$this, 'botaoCallback']);
-            Hook::add('Templates::Catalog::Chapter::Details', [$this, 'botaoCallback']);
-        }
-        return true;
+
+        // Normal sequence: runs before pdfJsViewer, which uses SEQUENCE_LATE.
+        Hook::add('CatalogBookHandler::view', $this->viewCallback(...));
+        Hook::add('TemplateManager::display', $this->addButtonAssets(...));
+        // OMP has two reading pages and each calls its own hook: the book page calls
+        // Templates::Catalog::Book::*, the chapter page (when chapter pages are on)
+        // calls Templates::Catalog::Chapter::*. They never run in the same request.
+        Hook::add('Templates::Catalog::Book::Details', $this->addButtonData(...));
+        Hook::add('Templates::Catalog::Chapter::Details', $this->addButtonData(...));
+
+        return $success;
     }
 
-    public function getDisplayName()
+    /**
+     * Name shown in the plugins list.
+     */
+    public function getDisplayName(): string
     {
         return __('plugins.generic.pdfFlipbook.displayName');
     }
 
-    public function getDescription()
+    /**
+     * Description shown in the plugins list.
+     */
+    public function getDescription(): string
     {
         return __('plugins.generic.pdfFlipbook.description');
     }
 
     /**
-     * Decide se este plugin assume a renderizacao do arquivo.
+     * Whether the flipbook takes over a file: a PDF, when the flipbook was asked for.
      *
-     * Isolado do hook de proposito: e a unica regra de negocio do plugin e,
-     * separada do request, pode ser coberta por teste sem subir aplicacao.
-     *
-     * @param string|null $modoPedido valor do parametro `leitor` na requisicao
-     * @param string|null $mimetype   mimetype do arquivo da submissao
+     * @param null|string $requestedMode The mode asked for in the request (see requestedMode())
+     * @param null|string $mimetype The mimetype of the submission file
      */
-    public static function assumeArquivo(?string $modoPedido, ?string $mimetype): bool
+    public static function takesOver(?string $requestedMode, ?string $mimetype): bool
     {
-        return $modoPedido === self::MODO && $mimetype === 'application/pdf';
+        return $requestedMode === self::MODE && $mimetype === 'application/pdf';
     }
 
-    /** Assume a renderizacao apenas quando pedirem o modo folhear. */
-    public function viewCallback($hookName, $args)
+    /**
+     * The mode asked for, from the current parameter or the one of earlier releases.
+     *
+     * @param null|string $value The value of the reader parameter
+     * @param null|string $legacyValue The value of the parameter of earlier releases
+     */
+    public static function requestedMode(?string $value, ?string $legacyValue): ?string
     {
-        $submission = & $args[1];
-        $publicationFormat = & $args[2];
-        $submissionFile = & $args[3];
+        if ($value !== null && $value !== '') {
+            return $value;
+        }
+
+        return $legacyValue === self::LEGACY_MODE ? self::MODE : null;
+    }
+
+    /**
+     * Show the flipbook reader when it was asked for.
+     *
+     * @param string $hookName
+     * @param array $args [$handler, $submission, $publicationFormat, $submissionFile]
+     */
+    public function viewCallback($hookName, $args): bool
+    {
+        [, $submission, $publicationFormat, $submissionFile] = array_pad($args, 4, null);
+        if (!$submission || !$publicationFormat || !$submissionFile) {
+            return Hook::CONTINUE;
+        }
 
         $request = Application::get()->getRequest();
-        if (!self::assumeArquivo($request->getUserVar(self::PARAM), $submissionFile->getData('mimetype'))) {
-            return false;   // deixa o pdfJsViewer trabalhar
+        $mode = self::requestedMode($request->getUserVar(self::PARAM), $request->getUserVar(self::LEGACY_PARAM));
+        if (!self::takesOver($mode, $submissionFile->getData('mimetype'))) {
+            // Left to pdfJsViewer.
+            return Hook::CONTINUE;
         }
 
         $publication = null;
-        foreach ($submission->getData('publications') as $p) {
-            if ($p->getId() === $publicationFormat->getData('publicationId')) {
-                $publication = $p;
+        foreach ($submission->getData('publications') as $candidate) {
+            if ($candidate->getId() === $publicationFormat->getData('publicationId')) {
+                $publication = $candidate;
                 break;
             }
         }
 
+        $filePath = [$submission->getBestId(), $publicationFormat->getId(), $submissionFile->getId()];
         $templateMgr = TemplateManager::getManager($request);
         $templateMgr->assign([
             'pluginUrl' => $request->getBaseUrl() . '/' . $this->getPluginPath(),
@@ -108,27 +145,55 @@ class PdfFlipbookPlugin extends GenericPlugin
             'submissionFile' => $submissionFile,
             'publicationFormat' => $publicationFormat,
             'publishedSubmission' => $submission,
-            'pdfUrl' => $request->url(null, 'catalog', 'download', [
-                $submission->getBestId(), $publicationFormat->getId(), $submissionFile->getId(),
-            ]),
-            'voltarUrl' => $request->url(null, 'catalog', 'book', [$submission->getBestId()]),
-            'pdfViewerUrl' => $request->url(null, 'catalog', 'view', [
-                $submission->getBestId(), $publicationFormat->getId(), $submissionFile->getId(),
-            ]),
+            'pdfUrl' => $request->url(null, 'catalog', 'download', $filePath),
+            'parentUrl' => $request->url(null, 'catalog', 'book', [$submission->getBestId()]),
+            'pdfViewerUrl' => $request->url(null, 'catalog', 'view', $filePath),
+            'pageLimit' => 1000,
         ]);
         $templateMgr->display($this->getTemplateResource('flipbook.tpl'));
-        return true;   // assumido: o pdfJsViewer nem chega a rodar
+
+        // Taken over: pdfJsViewer does not run.
+        return Hook::ABORT;
     }
 
-    /** Injeta o botao na pagina do livro, ao lado de cada link de PDF. */
-    public function botaoCallback($hookName, $args)
+    /**
+     * Add the script and the stylesheet of the flipbook button to the book page.
+     *
+     * @param string $hookName
+     * @param array $args [$templateMgr, $template, $sendContentType, $charset, $output]
+     */
+    public function addButtonAssets($hookName, $args): bool
     {
-        $templateMgr = & $args[1];
-        $output = & $args[2];
+        if (($args[1] ?? null) !== self::BOOK_TEMPLATE) {
+            return Hook::CONTINUE;
+        }
+
         $request = Application::get()->getRequest();
-        $templateMgr->assign('pdfFlipbookParam', self::PARAM . '=' . self::MODO);
-        $templateMgr->assign('pdfFlipbookPluginUrl', $request->getBaseUrl() . '/' . $this->getPluginPath());
-        $output .= $templateMgr->fetch($this->getTemplateResource('botao.tpl'));
-        return false;
+        $templateMgr = TemplateManager::getManager($request);
+        $base = $request->getBaseUrl() . '/' . $this->getPluginPath();
+        $templateMgr->addJavaScript('pdfFlipbookButton', $base . '/js/button.js', ['contexts' => ['frontend']]);
+        $templateMgr->addStyleSheet('pdfFlipbookButton', $base . '/styles/button.css', ['contexts' => ['frontend']]);
+
+        return Hook::CONTINUE;
+    }
+
+    /**
+     * Add the labels and the query parameter the button script needs to the page.
+     * The button is added by the script because OMP has no hook inside the
+     * download link template.
+     *
+     * @param string $hookName
+     * @param array $args [$params, $smarty, &$output]
+     */
+    public function addButtonData($hookName, $args): bool
+    {
+        $output = &$args[2];
+        $output .= '<div class="pdfFlipbookButtonData" hidden'
+            . ' data-param="' . htmlspecialchars(self::PARAM . '=' . self::MODE, ENT_QUOTES, 'UTF-8') . '"'
+            . ' data-label="' . htmlspecialchars(__('plugins.generic.pdfFlipbook.flipThrough'), ENT_QUOTES, 'UTF-8') . '"'
+            . ' data-title="' . htmlspecialchars(__('plugins.generic.pdfFlipbook.flipThroughTitle'), ENT_QUOTES, 'UTF-8') . '"'
+            . '></div>';
+
+        return Hook::CONTINUE;
     }
 }

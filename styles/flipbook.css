@@ -1,13 +1,20 @@
-/* Leitor folhear — ocupa a viewport inteira, abaixo do cabecalho e da barra. */
+/**
+ * @file plugins/generic/pdfFlipbook/styles/flipbook.css
+ *
+ * Copyright (c) 2026 OJSBR (https://ojsbr.com)
+ * Distributed under the GNU GPL v3. For full terms see the file docs/COPYING.
+ *
+ * The page-turning reader fills the viewport below the header and the toolbar.
+ */
 body.pdf_flipbook { margin:0; display:flex; flex-direction:column; height:100vh; overflow:hidden; background:#4a4a4a; }
 body.pdf_flipbook .header_viewable_file { flex:0 0 auto; }
 
 .flip_toolbar { flex:0 0 auto; display:flex; gap:.5rem; align-items:center; justify-content:center;
 	padding:.4rem; background:#f5f5f5; border-bottom:1px solid #ddd; flex-wrap:wrap; }
-.flip_grupo { display:inline-flex; align-items:center; gap:.25rem;
+.flip_group { display:inline-flex; align-items:center; gap:.25rem;
 	border:1px solid #ddd; border-radius:3px; padding:.1rem .3rem; background:#fff; }
-.flip_zoom_nivel { font-size:.85rem; min-width:3rem; text-align:center; color:#555; font-variant-numeric:tabular-nums; }
-.flip_btn_texto { font-size:.85rem; padding:.35rem .8rem; }
+.flip_zoom_level { font-size:.85rem; min-width:3rem; text-align:center; color:#555; font-variant-numeric:tabular-nums; }
+.flip_btn_text { font-size:.85rem; padding:.35rem .8rem; }
 .flip_btn { font-size:1.2rem; line-height:1; padding:.2rem .8rem; cursor:pointer;
 	background:#fff; border:1px solid #ccc; border-radius:3px; color:#222; text-decoration:none; }
 .flip_btn:hover { background:#eee; }
@@ -18,21 +25,21 @@ body.pdf_flipbook .header_viewable_file { flex:0 0 auto; }
 .flip_area { flex:1 1 auto; position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden; }
 #flip_book { margin:0 auto; }
 .flip_page { background:#fff; overflow:hidden; }
-/* O StPageFlip move estas divs para dentro da estrutura dele (.stf__item) e
-   controla o tamanho; a folha so precisa deixar o canvas preencher. */
+/* StPageFlip moves these divs into its own structure (.stf__item) and controls
+   their size; a sheet only has to let the canvas fill it. */
 .flip_page canvas { display:block; width:100%; height:100%; }
 .stf__item .flip_page { width:100%; height:100%; }
 .flip_page_num { color:#bbb; font-size:.9rem; }
 .flip_status { position:absolute; color:#fff; font-size:1rem; }
 
-/* Telefone: a barra encolhe e o livro usa a tela toda. O StPageFlip entra em
-   modo retrato sozinho (usePortrait), e o JS ja calcula uma coluna abaixo de
-   700px, entao aqui e so respiro visual. */
+/* Phones: the toolbar shrinks and the book uses the whole screen. StPageFlip
+   switches to portrait on its own (usePortrait) and the script already computes a
+   single column below 700px, so this is only spacing. */
 @media (max-width: 700px) {
 	.flip_toolbar { gap:.3rem; padding:.3rem; }
 	.flip_btn { padding:.2rem .55rem; }
-	.flip_btn_texto { font-size:.78rem; padding:.3rem .5rem; }
+	.flip_btn_text { font-size:.78rem; padding:.3rem .5rem; }
 	.flip_pos { min-width:5.5rem; font-size:.8rem; }
-	.flip_zoom_nivel { min-width:2.6rem; font-size:.78rem; }
+	.flip_zoom_level { min-width:2.6rem; font-size:.78rem; }
 	body.pdf_flipbook .header_viewable_file .title { padding-right:5.5rem; }
 }

@@ -14,38 +14,38 @@ msgstr "Lector de fullejat per a PDF"
 msgid "plugins.generic.pdfFlipbook.description"
 msgstr "Mode de lectura amb passada de pàgines per a PDF, al costat del visor tradicional."
 
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Fullejar"
 
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Obre en mode de passada de pàgines"
 
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Pàgina anterior"
 
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Pàgina següent"
 
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Mostra com a PDF"
 
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "S'està carregant el llibre..."
 
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "No s'ha pogut obrir aquest PDF en mode de passada de pàgines."
 
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "de"
 
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Redueix"
 
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Amplia"
 
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Pantalla completa"
 
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "Aquest PDF té {n} pàgines; el mode de passada de pàgines està limitat a {teto}. Feu servir el visor de PDF."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "Aquest PDF té {pages} pàgines; el mode de passada de pàgines està limitat a {limit}. Feu servir el visor de PDF."

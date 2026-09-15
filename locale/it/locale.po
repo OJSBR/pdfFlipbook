@@ -14,38 +14,38 @@ msgstr "Lettore sfogliabile di PDF"
 msgid "plugins.generic.pdfFlipbook.description"
 msgstr "Modalità di lettura sfogliabile per i PDF, accanto al visualizzatore tradizionale."
 
-msgid "plugins.generic.pdfFlipbook.folhear"
+msgid "plugins.generic.pdfFlipbook.flipThrough"
 msgstr "Sfoglia"
 
-msgid "plugins.generic.pdfFlipbook.folhearTitulo"
+msgid "plugins.generic.pdfFlipbook.flipThroughTitle"
 msgstr "Apri in modalità sfogliabile"
 
-msgid "plugins.generic.pdfFlipbook.anterior"
+msgid "plugins.generic.pdfFlipbook.previous"
 msgstr "Pagina precedente"
 
-msgid "plugins.generic.pdfFlipbook.proxima"
+msgid "plugins.generic.pdfFlipbook.next"
 msgstr "Pagina successiva"
 
-msgid "plugins.generic.pdfFlipbook.modoPdf"
+msgid "plugins.generic.pdfFlipbook.pdfMode"
 msgstr "Visualizza come PDF"
 
-msgid "plugins.generic.pdfFlipbook.carregando"
+msgid "plugins.generic.pdfFlipbook.loading"
 msgstr "Caricamento del libro..."
 
-msgid "plugins.generic.pdfFlipbook.erro"
+msgid "plugins.generic.pdfFlipbook.error"
 msgstr "Impossibile aprire questo PDF in modalità sfogliabile."
 
-msgid "plugins.generic.pdfFlipbook.de"
+msgid "plugins.generic.pdfFlipbook.of"
 msgstr "di"
 
-msgid "plugins.generic.pdfFlipbook.reduzir"
+msgid "plugins.generic.pdfFlipbook.zoomOut"
 msgstr "Riduci"
 
-msgid "plugins.generic.pdfFlipbook.ampliar"
+msgid "plugins.generic.pdfFlipbook.zoomIn"
 msgstr "Ingrandisci"
 
-msgid "plugins.generic.pdfFlipbook.telaCheia"
+msgid "plugins.generic.pdfFlipbook.fullScreen"
 msgstr "Schermo intero"
 
-msgid "plugins.generic.pdfFlipbook.grandeDemais"
-msgstr "Questo PDF ha {n} pagine; la modalità sfogliabile è limitata a {teto}. Usa il visualizzatore PDF."
+msgid "plugins.generic.pdfFlipbook.tooLarge"
+msgstr "Questo PDF ha {pages} pagine; la modalità sfogliabile è limitata a {limit}. Usa il visualizzatore PDF."
