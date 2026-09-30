@@ -11,8 +11,12 @@
  * ::before. Inheriting that gave the button a download icon (it downloads
  * nothing) and an 8px offset from the margin. Only those two are corrected and
  * the icon becomes a book; the rest follows the theme.
+ *
+ * In place of the PDF link (flip_replaces_pdf) the button stands where the link
+ * stood, so the offset of the theme is kept; keeping the label too
+ * (flip_keeps_label), it is the PDF link as the theme drew it, icon included.
  */
-.flip_open_btn {
+.flip_open_btn:not(.flip_replaces_pdf) {
 	margin-left: 0 !important;
 	margin-top: .35rem !important;
 	display: inline-block;
@@ -22,7 +26,7 @@
    download links FontAwesome, but the button is also added to the chapter list
    (.files), which does not get it: there ::before inherited the body font, found no
    glyph and drew a box. */
-.flip_open_btn:before {
+.flip_open_btn:not(.flip_keeps_label):before {
 	font-family: FontAwesome !important;
 	font-weight: normal;
 	font-style: normal;

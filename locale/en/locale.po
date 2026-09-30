@@ -49,3 +49,18 @@ msgstr "Full screen"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "This PDF has {pages} pages; page-turning mode is limited to {limit}. Please use the PDF viewer."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF link"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Replace the PDF link with the flipbook button"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "The book and chapter pages then offer only the flipbook. The PDF viewer stays one click away, from “View as PDF” in the flipbook."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Keep the label of the PDF link"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "The button shows the label of the PDF link (for example “PDF”) instead of “Flip through”. Applies only when the PDF link is replaced."

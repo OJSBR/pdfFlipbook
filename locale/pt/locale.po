@@ -49,3 +49,18 @@ msgstr "Ecrã inteiro"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Este PDF tem {pages} páginas; o modo folheável está limitado a {limit}. Use o visualizador de PDF."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Ligação do PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Substituir a ligação do PDF pelo botão do modo folhear"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "As páginas do livro e dos capítulos passam a oferecer apenas o modo folhear. O visualizador de PDF continua à distância de um clique, através de “Ver como PDF” no modo folhear."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Manter o rótulo da ligação do PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "O botão mostra o rótulo da ligação do PDF (por exemplo, “PDF”) em vez de “Folhear”. Aplica-se apenas quando a ligação do PDF é substituída."

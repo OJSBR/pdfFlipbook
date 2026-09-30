@@ -49,3 +49,18 @@ msgstr "Tela cheia"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Este PDF tem {pages} páginas; o modo folhear é limitado a {limit}. Use o visualizador de PDF."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Link do PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Substituir o link do PDF pelo botão do modo folhear"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "As páginas do livro e dos capítulos passam a oferecer só o modo folhear. O visualizador de PDF continua a um clique, pelo “Ver como PDF” do modo folhear."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Manter o rótulo do link do PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "O botão mostra o rótulo do link do PDF (por exemplo, “PDF”) no lugar de “Folhear”. Vale só quando o link do PDF é substituído."

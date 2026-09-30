@@ -24,6 +24,9 @@ namespace APP\plugins\generic\pdfFlipbook;
 
 use APP\core\Application;
 use APP\template\TemplateManager;
+use PKP\core\JSONMessage;
+use PKP\linkAction\LinkAction;
+use PKP\linkAction\request\AjaxModal;
 use PKP\plugins\GenericPlugin;
 use PKP\plugins\Hook;
 
@@ -39,6 +42,18 @@ class PdfFlipbookPlugin extends GenericPlugin
 
     /** Template of the public book page, which also shows chapter pages. */
     private const BOOK_TEMPLATE = 'frontend/pages/book.tpl';
+
+    /**
+     * The settings of a press and their defaults. Out of the box the button sits
+     * next to the PDF link and the reader chooses.
+     *
+     * - replacePdfLink: the button takes the place of the PDF link, which is hidden
+     * - keepPdfLabel: when it does, the button keeps the label of the PDF link
+     */
+    public const DEFAULTS = [
+        'replacePdfLink' => false,
+        'keepPdfLabel' => false,
+    ];
 
     /**
      * Register the plugin and, where it is enabled, its hooks.
@@ -81,6 +96,79 @@ class PdfFlipbookPlugin extends GenericPlugin
     public function getDescription(): string
     {
         return __('plugins.generic.pdfFlipbook.description');
+    }
+
+    /**
+     * The settings of a press, with the defaults filled in.
+     *
+     * @return array{replacePdfLink: bool, keepPdfLabel: bool}
+     */
+    public function settings(int $contextId): array
+    {
+        $settings = [];
+        foreach (self::DEFAULTS as $name => $default) {
+            $value = $this->getSetting($contextId, $name);
+            $settings[$name] = $value === null ? $default : (bool) $value;
+        }
+
+        return $settings;
+    }
+
+    /**
+     * The settings link in the plugins list.
+     *
+     * @param \PKP\core\PKPRequest $request
+     * @param array $actionArgs
+     */
+    public function getActions($request, $actionArgs): array
+    {
+        // The settings belong to a press; there is nothing to set up for the site.
+        if (!$request->getContext() || !$this->getEnabled()) {
+            return parent::getActions($request, $actionArgs);
+        }
+        $router = $request->getRouter();
+
+        return array_merge(
+            [
+                new LinkAction(
+                    'settings',
+                    new AjaxModal(
+                        $router->url($request, null, null, 'manage', null, array_merge($actionArgs, ['verb' => 'settings'])),
+                        $this->getDisplayName()
+                    ),
+                    __('manager.plugins.settings'),
+                    null
+                ),
+            ],
+            parent::getActions($request, $actionArgs)
+        );
+    }
+
+    /**
+     * The settings form.
+     *
+     * @param array $args
+     * @param \PKP\core\PKPRequest $request
+     */
+    public function manage($args, $request): JSONMessage
+    {
+        $context = $request->getContext();
+        if ($request->getUserVar('verb') !== 'settings' || !$context) {
+            return parent::manage($args, $request);
+        }
+
+        $form = new PdfFlipbookSettingsForm($this, (int) $context->getId());
+        if ($request->getUserVar('save')) {
+            $form->readInputData();
+            if ($form->validate()) {
+                $form->execute();
+                return new JSONMessage(true);
+            }
+        } else {
+            $form->initData();
+        }
+
+        return new JSONMessage(true, $form->fetch($request));
     }
 
     /**
@@ -141,6 +229,7 @@ class PdfFlipbookPlugin extends GenericPlugin
         $templateMgr = TemplateManager::getManager($request);
         $templateMgr->assign([
             'pluginUrl' => $request->getBaseUrl() . '/' . $this->getPluginPath(),
+            'assetVersion' => $this->assetVersion(),
             'publication' => $publication,
             'submissionFile' => $submissionFile,
             'publicationFormat' => $publicationFormat,
@@ -154,6 +243,19 @@ class PdfFlipbookPlugin extends GenericPlugin
 
         // Taken over: pdfJsViewer does not run.
         return Hook::ABORT;
+    }
+
+    /**
+     * The version in the address of the plugin's own files. PKP appends
+     * ?v={application version} to URLs without a query, which does not change
+     * when only the plugin is updated: browsers kept the script of the previous
+     * release, and a new setting reached the page but not the script that reads it.
+     */
+    public function assetVersion(): string
+    {
+        $version = $this->getCurrentVersion();
+
+        return $version ? $version->getVersionString() : '0';
     }
 
     /**
@@ -171,29 +273,55 @@ class PdfFlipbookPlugin extends GenericPlugin
         $request = Application::get()->getRequest();
         $templateMgr = TemplateManager::getManager($request);
         $base = $request->getBaseUrl() . '/' . $this->getPluginPath();
-        $templateMgr->addJavaScript('pdfFlipbookButton', $base . '/js/button.js', ['contexts' => ['frontend']]);
-        $templateMgr->addStyleSheet('pdfFlipbookButton', $base . '/styles/button.css', ['contexts' => ['frontend']]);
+        $stamp = '?v=' . urlencode($this->assetVersion());
+        $templateMgr->addJavaScript('pdfFlipbookButton', $base . '/js/button.js' . $stamp, ['contexts' => ['frontend']]);
+        $templateMgr->addStyleSheet('pdfFlipbookButton', $base . '/styles/button.css' . $stamp, ['contexts' => ['frontend']]);
 
         return Hook::CONTINUE;
     }
 
     /**
-     * Add the labels and the query parameter the button script needs to the page.
-     * The button is added by the script because OMP has no hook inside the
-     * download link template.
+     * Add the labels, the query parameter and the settings the button script needs
+     * to the page. The button is added by the script because OMP has no hook inside
+     * the download link template.
      *
      * @param string $hookName
      * @param array $args [$params, $smarty, &$output]
      */
     public function addButtonData($hookName, $args): bool
     {
+        $context = Application::get()->getRequest()->getContext();
         $output = &$args[2];
-        $output .= '<div class="pdfFlipbookButtonData" hidden'
-            . ' data-param="' . htmlspecialchars(self::PARAM . '=' . self::MODE, ENT_QUOTES, 'UTF-8') . '"'
-            . ' data-label="' . htmlspecialchars(__('plugins.generic.pdfFlipbook.flipThrough'), ENT_QUOTES, 'UTF-8') . '"'
-            . ' data-title="' . htmlspecialchars(__('plugins.generic.pdfFlipbook.flipThroughTitle'), ENT_QUOTES, 'UTF-8') . '"'
-            . '></div>';
+        $output .= self::buttonData($context ? $this->settings((int) $context->getId()) : self::DEFAULTS);
 
         return Hook::CONTINUE;
+    }
+
+    /**
+     * The element that hands the labels and the settings to the button script.
+     *
+     * @param array{replacePdfLink: bool, keepPdfLabel: bool} $settings
+     */
+    public static function buttonData(array $settings): string
+    {
+        $attributes = [
+            'data-param' => self::PARAM . '=' . self::MODE,
+            'data-label' => __('plugins.generic.pdfFlipbook.flipThrough'),
+            'data-title' => __('plugins.generic.pdfFlipbook.flipThroughTitle'),
+        ];
+        // Present only when on: the script reads them with hasAttribute().
+        if ($settings['replacePdfLink']) {
+            $attributes['data-replace'] = '1';
+            if ($settings['keepPdfLabel']) {
+                $attributes['data-keep-label'] = '1';
+            }
+        }
+
+        $html = '<div class="pdfFlipbookButtonData" hidden';
+        foreach ($attributes as $name => $value) {
+            $html .= ' ' . $name . '="' . htmlspecialchars($value, ENT_QUOTES, 'UTF-8') . '"';
+        }
+
+        return $html . '></div>';
     }
 }

@@ -63,3 +63,23 @@ msgstr "Fullskjerm"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Denne PDF-en har {pages} sider; blamodus er begrenset til {limit}. Bruk PDF-viseren."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF-lenke"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Erstatt PDF-lenken med bla-knappen"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Bok- og kapittelsidene tilbyr da bare blamodus. PDF-visningen er fortsatt ett klikk unna, via «Vis som PDF» i blamodus."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Behold etiketten til PDF-lenken"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Knappen viser etiketten til PDF-lenken (for eksempel «PDF») i stedet for «Bla». Gjelder bare når PDF-lenken erstattes."

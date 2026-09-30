@@ -49,3 +49,18 @@ msgstr "Schermo intero"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Questo PDF ha {pages} pagine; la modalità sfogliabile è limitata a {limit}. Usa il visualizzatore PDF."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Link al PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Sostituisci il link al PDF con il pulsante Sfoglia"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Le pagine del libro e dei capitoli offrono allora solo la modalità sfogliabile. Il visualizzatore PDF resta a un clic, da «Visualizza come PDF» nella modalità sfogliabile."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Mantieni l'etichetta del link al PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Il pulsante mostra l'etichetta del link al PDF (per esempio «PDF») invece di «Sfoglia». Vale solo quando il link al PDF viene sostituito."

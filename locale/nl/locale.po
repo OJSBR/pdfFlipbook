@@ -49,3 +49,18 @@ msgstr "Volledig scherm"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Deze pdf heeft {pages} pagina's; de bladermodus is beperkt tot {limit}. Gebruik de pdf-viewer."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Pdf-link"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "De pdf-link vervangen door de knop Doorbladeren"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "De boek- en hoofdstukpagina's bieden dan alleen de bladermodus. De pdf-viewer blijft één klik verwijderd, via „Als pdf bekijken” in de bladermodus."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Het label van de pdf-link behouden"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "De knop toont het label van de pdf-link (bijvoorbeeld „PDF”) in plaats van „Doorbladeren”. Geldt alleen als de pdf-link wordt vervangen."

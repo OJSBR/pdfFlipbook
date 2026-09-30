@@ -63,3 +63,23 @@ msgstr "تمام‌صفحه"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "این PDF دارای {pages} صفحه است؛ حالت ورق زدن به {limit} محدود است. لطفاً از نمایشگر PDF استفاده کنید."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "پیوند PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "جایگزینی پیوند PDF با دکمهٔ ورق زدن"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "در این حالت صفحه‌های کتاب و فصل‌ها فقط حالت ورق زدن را ارائه می‌دهند. نمایشگر PDF همچنان با یک کلیک در دسترس است، از «نمایش به‌صورت PDF» در حالت ورق زدن."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "حفظ برچسب پیوند PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "دکمه به‌جای «ورق زدن» برچسب پیوند PDF (برای نمونه «PDF») را نشان می‌دهد. فقط وقتی پیوند PDF جایگزین شده باشد اعمال می‌شود."

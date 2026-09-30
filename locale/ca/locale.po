@@ -49,3 +49,18 @@ msgstr "Pantalla completa"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Aquest PDF té {pages} pàgines; el mode de passada de pàgines està limitat a {limit}. Feu servir el visor de PDF."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Enllaç del PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Substitueix l'enllaç del PDF pel botó de fullejar"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Les pàgines del llibre i dels capítols ofereixen llavors només el mode fullejar. El visor de PDF continua a un clic, des de «Mostra com a PDF» en el mode fullejar."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Mantén l'etiqueta de l'enllaç del PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "El botó mostra l'etiqueta de l'enllaç del PDF (per exemple, «PDF») en lloc de «Fullejar». Només s'aplica quan se substitueix l'enllaç del PDF."

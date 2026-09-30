@@ -63,3 +63,23 @@ msgstr "Ecran complet"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Acest PDF are {pages} pagini; modul răsfoire este limitat la {limit}. Folosiți vizualizatorul PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Linkul PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Înlocuiește linkul PDF cu butonul de răsfoire"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Paginile cărții și ale capitolelor oferă atunci doar modul de răsfoire. Vizualizatorul PDF rămâne la un clic distanță, din „Vizualizează ca PDF” în modul de răsfoire."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Păstrează eticheta linkului PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Butonul afișează eticheta linkului PDF (de exemplu, „PDF”) în loc de „Răsfoiește”. Se aplică doar când linkul PDF este înlocuit."

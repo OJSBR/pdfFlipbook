@@ -49,3 +49,18 @@ msgstr "Pantalla completa"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Este PDF ten {pages} páxinas; o modo folleado está limitado a {limit}. Use o visor de PDF."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Ligazón do PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Substituír a ligazón do PDF polo botón de follear"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "As páxinas do libro e dos capítulos ofrecen entón só o modo follear. O visor de PDF segue a un clic, desde «Ver como PDF» no modo follear."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Manter a etiqueta da ligazón do PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "O botón mostra a etiqueta da ligazón do PDF (por exemplo, «PDF») en lugar de «Follear». Só se aplica cando se substitúe a ligazón do PDF."

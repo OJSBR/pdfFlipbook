@@ -63,3 +63,23 @@ msgstr "Koko näyttö"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Tässä PDF-tiedostossa on {pages} sivua; selausmoodi on rajoitettu {limit} sivuun. Käytä PDF-katselinta."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF-linkki"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Korvaa PDF-linkki selauspainikkeella"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Kirjan ja lukujen sivut tarjoavat silloin vain selaustilan. PDF-katseluohjelma on edelleen yhden napsautuksen päässä selaustilan ”Näytä PDF-muodossa”-linkistä."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Säilytä PDF-linkin nimi"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Painike näyttää PDF-linkin nimen (esimerkiksi ”PDF”) nimen ”Selaa” sijaan. Koskee vain tilannetta, jossa PDF-linkki korvataan."

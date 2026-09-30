@@ -63,3 +63,23 @@ msgstr "Tam ekran"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Bu PDF {pages} sayfa içeriyor; sayfa çevirme kipi {limit} ile sınırlıdır. Lütfen PDF görüntüleyiciyi kullanın."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF bağlantısı"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "PDF bağlantısını sayfa çevirme düğmesiyle değiştir"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Kitap ve bölüm sayfaları bu durumda yalnızca sayfa çevirme modunu sunar. PDF görüntüleyici, sayfa çevirme modundaki “PDF olarak görüntüle” ile bir tık uzaklıkta kalır."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "PDF bağlantısının etiketini koru"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Düğme, “Sayfa çevir” yerine PDF bağlantısının etiketini (örneğin “PDF”) gösterir. Yalnızca PDF bağlantısı değiştirildiğinde geçerlidir."

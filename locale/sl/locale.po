@@ -63,3 +63,23 @@ msgstr "Celozaslonski način"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Ta PDF ima {pages} strani; način listanja je omejen na {limit}. Uporabite pregledovalnik PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Povezava do PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Zamenjaj povezavo do PDF z gumbom za listanje"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Strani knjige in poglavij potem ponujajo samo način listanja. Pregledovalnik PDF ostane en klik stran, prek »Prikaži kot PDF« v načinu listanja."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Ohrani oznako povezave do PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Gumb prikaže oznako povezave do PDF (na primer »PDF«) namesto »Listaj«. Velja samo, ko je povezava do PDF zamenjana."

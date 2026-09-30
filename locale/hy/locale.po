@@ -63,3 +63,23 @@ msgstr "Լիաէկրան"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Այս PDF-ը ունի {pages} էջ; թերթելու ռեժիմը սահմանափակված է {limit}-ով։ Օգտագործեք PDF դիտիչը։"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF-ի հղումը"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Փոխարինել PDF-ի հղումը թերթելու կոճակով"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Գրքի և գլուխների էջերն այդ դեպքում առաջարկում են միայն թերթելու ռեժիմը։ PDF դիտիչը մնում է մեկ սեղմման հեռավորության վրա՝ թերթելու ռեժիմի «Դիտել որպես PDF» հղումից։"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Պահպանել PDF-ի հղման պիտակը"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Կոճակը ցույց է տալիս PDF-ի հղման պիտակը (օրինակ՝ «PDF»)՝ «Թերթել»-ի փոխարեն։ Գործում է միայն երբ PDF-ի հղումը փոխարինված է։"

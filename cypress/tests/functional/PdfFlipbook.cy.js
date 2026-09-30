@@ -110,6 +110,25 @@ describe('PDF Flipbook plugin', function() {
 
 	const openBookPage = () => cy.visit('/' + pdfBookPage.replace(/^\//, ''));
 
+	// Saves the settings of the button in the modal, on the plugins tab already open.
+	const saveSettings = (replace, keepLabel) => {
+		openPluginSettings('pdfflipbookplugin', '#pdfFlipbookSettingsForm');
+		const tick = (name, on) => cy.get('#pdfFlipbookSettingsForm input[name="' + name + '"]').then(($box) => {
+			if ($box.is(':checked') !== on) {
+				cy.wrap($box).click();
+			}
+		});
+		tick('replacePdfLink', replace);
+		tick('keepPdfLabel', keepLabel);
+		cy.get('#pdfFlipbookSettingsForm button[type="submit"]').click();
+		waitJQuery();
+		// The modal closes only when the save went through.
+		cy.get('#pdfFlipbookSettingsForm').should('not.exist');
+	};
+
+	// The ordinary PDF links of the page, the ones the button stands next to or replaces.
+	const pdfLinks = ($body) => $body.find('a[href*="/catalog/view/"]').filter((i, a) => !a.classList.contains('flip_open_btn') && /PDF/i.test(a.textContent));
+
 	// The counter only leaves the dash once PDF.js opened the document and the first sheet was drawn.
 	const waitForPages = () => {
 		cy.get('body').should('have.class', 'pdf_flipbook');
@@ -166,6 +185,82 @@ describe('PDF Flipbook plugin', function() {
 		cy.get('a.flip_open_btn').first().invoke('attr', 'href').then((href) => {
 			cy.visit(href.replace('reader=flipbook', 'leitor=folhear'));
 			waitForPages();
+		});
+	});
+
+	it('Saves the PDF link settings and reads them back', function() {
+		login(adminUser, adminPassword);
+		openPluginsTab();
+		enablePlugin('pdfflipbookplugin');
+
+		saveSettings(true, true);
+		openPluginSettings('pdfflipbookplugin', '#pdfFlipbookSettingsForm');
+		cy.get('#pdfFlipbookSettingsForm input[name="replacePdfLink"]').should('be.checked');
+		cy.get('#pdfFlipbookSettingsForm input[name="keepPdfLabel"]').should('be.checked');
+		cy.get('#pdfFlipbookSettingsForm button[type="submit"]').click();
+		waitJQuery();
+		// A second modal opened over this one would find this form first.
+		cy.get('#pdfFlipbookSettingsForm').should('not.exist');
+
+		// Unticked boxes are not posted: they must still turn the settings off.
+		saveSettings(false, false);
+		openPluginSettings('pdfflipbookplugin', '#pdfFlipbookSettingsForm');
+		cy.get('#pdfFlipbookSettingsForm input[name="replacePdfLink"]').should('not.be.checked');
+		cy.get('#pdfFlipbookSettingsForm input[name="keepPdfLabel"]').should('not.be.checked');
+	});
+
+	(pdfBookPage ? it : it.skip)('Replaces the PDF link with the flipbook button', function() {
+		login(adminUser, adminPassword);
+		openPluginsTab();
+		saveSettings(true, false);
+
+		openBookPage();
+		cy.get('.pdfFlipbookButtonData').invoke('attr', 'data-label').then((label) => {
+			cy.get('a.flip_open_btn.flip_replaces_pdf').should('have.length.at.least', 1).each(($button) => {
+				expect($button.text().trim()).to.eq(label);
+				expect($button.attr('href')).to.contain('reader=flipbook');
+			});
+		});
+		// No PDF link is left beside the button; the links of other formats stay.
+		cy.get('body').should(($body) => expect(pdfLinks($body)).to.have.length(0));
+		cy.get('a.flip_open_btn.flip_replaces_pdf').first().should('be.visible').click();
+		waitForPages();
+	});
+
+	(pdfBookPage ? it : it.skip)('Keeps the label of the PDF link when asked to', function() {
+		login(adminUser, adminPassword);
+		openPluginsTab();
+		saveSettings(true, true);
+
+		openBookPage();
+		cy.get('.pdfFlipbookButtonData').then(($data) => {
+			cy.get('a.flip_open_btn.flip_replaces_pdf.flip_keeps_label').should('have.length.at.least', 1).each(($button) => {
+				// The label of the PDF link, not the one of the flipbook; the title still says where it leads.
+				expect($button.text()).to.match(/PDF/i);
+				expect($button.text()).not.to.contain($data.attr('data-label'));
+				expect($button.attr('title')).to.eq($data.attr('data-title'));
+				expect($button.attr('href')).to.contain('reader=flipbook');
+			});
+		});
+		cy.get('body').should(($body) => expect(pdfLinks($body)).to.have.length(0));
+	});
+
+	it('Puts the PDF link back', function() {
+		login(adminUser, adminPassword);
+		openPluginsTab();
+		saveSettings(false, false);
+		if (!pdfBookPage) {
+			return;
+		}
+
+		openBookPage();
+		cy.get('a.flip_open_btn').should('have.length.at.least', 1);
+		cy.get('a.flip_replaces_pdf').should('not.exist');
+		// Each button stands right after the PDF link it opens.
+		cy.get('a.flip_open_btn').each(($button) => {
+			const $link = $button.prev('a');
+			expect($link.length, 'the PDF link before the button').to.eq(1);
+			expect($button.attr('href').split('?')[0]).to.eq($link.attr('href'));
 		});
 	});
 });

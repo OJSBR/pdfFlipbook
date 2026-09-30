@@ -63,3 +63,23 @@ msgstr "Skrin penuh"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "PDF ini mempunyai {pages} halaman; mod selak halaman terhad kepada {limit}. Sila guna pemapar PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Pautan PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Gantikan pautan PDF dengan butang selak halaman"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Halaman buku dan bab kemudian hanya menawarkan mod selak halaman. Pemapar PDF kekal satu klik sahaja, melalui “Lihat sebagai PDF” dalam mod selak halaman."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Kekalkan label pautan PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Butang memaparkan label pautan PDF (contohnya “PDF”) dan bukan “Selak halaman”. Hanya terpakai apabila pautan PDF digantikan."

@@ -63,3 +63,23 @@ msgstr "სრული ეკრანი"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "ამ PDF-ს აქვს {pages} გვერდი; ფურცვლის რეჟიმი შეზღუდულია {limit}-ით. გამოიყენეთ PDF მაყურებელი."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF-ის ბმული"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "PDF-ის ბმულის ჩანაცვლება ფურცვლის ღილაკით"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "წიგნისა და თავების გვერდები მაშინ მხოლოდ ფურცვლის რეჟიმს გთავაზობთ. PDF-ის მნახველი ერთი დაწკაპუნებით რჩება ხელმისაწვდომი, ფურცვლის რეჟიმის „ნახვა PDF-ად“ ბმულიდან."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "PDF-ის ბმულის წარწერის შენარჩუნება"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "ღილაკი აჩვენებს PDF-ის ბმულის წარწერას (მაგალითად, „PDF“) „ფურცვლის“ ნაცვლად. მოქმედებს მხოლოდ მაშინ, როცა PDF-ის ბმული ჩანაცვლებულია."

@@ -63,3 +63,23 @@ msgstr "Tam ekran"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Bu PDF-də {pages} səhifə var; vərəqləmə rejimi {limit} ilə məhdudlaşır. PDF göstəricisindən istifadə edin."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF keçidi"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "PDF keçidini vərəqləmə düyməsi ilə əvəz et"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Kitab və fəsil səhifələri bu halda yalnız vərəqləmə rejimini təklif edir. PDF baxıcısı vərəqləmə rejimindəki “PDF kimi bax” ilə bir klik uzaqlıqda qalır."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "PDF keçidinin etiketini saxla"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Düymə “Vərəqlə” əvəzinə PDF keçidinin etiketini (məsələn, “PDF”) göstərir. Yalnız PDF keçidi əvəz edildikdə tətbiq olunur."

@@ -63,3 +63,23 @@ msgstr "全画面"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "この PDF は {pages} ページあります。ページめくりモードは {limit} ページまでです。PDF ビューアをご利用ください。"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF のリンク"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "PDF のリンクをページめくりボタンに置き換える"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "書籍と章のページはページめくりモードだけを表示します。PDF ビューアーには、ページめくりモードの「PDF として表示」からワンクリックで移動できます。"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "PDF のリンクのラベルを残す"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "ボタンには「ページをめくる」ではなく PDF のリンクのラベル（例：「PDF」）が表示されます。PDF のリンクを置き換える場合にのみ適用されます。"

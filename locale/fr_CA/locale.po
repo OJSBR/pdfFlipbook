@@ -49,3 +49,18 @@ msgstr "Plein écran"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Ce PDF compte {pages} pages; le mode feuilletage est limité à {limit}. Utilisez la visionneuse PDF."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Lien du PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Remplacer le lien du PDF par le bouton Feuilleter"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Les pages du livre et des chapitres n'offrent alors que le mode feuilletage. La visionneuse PDF reste à un clic, depuis « Voir en PDF » dans le mode feuilletage."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Conserver le libellé du lien du PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Le bouton affiche le libellé du lien du PDF (par exemple « PDF ») au lieu de « Feuilleter ». Ne s'applique que lorsque le lien du PDF est remplacé."

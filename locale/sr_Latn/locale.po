@@ -63,3 +63,23 @@ msgstr "Ceo ekran"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Ovaj PDF ima {pages} stranica; režim listanja je ograničen na {limit}. Koristite prikazivač PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Veza ka PDF-u"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Zameni vezu ka PDF-u dugmetom za listanje"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Stranice knjige i poglavlja tada nude samo režim listanja. PDF pregledač ostaje na jedan klik, preko „Prikaži kao PDF” u režimu listanja."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Zadrži oznaku veze ka PDF-u"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Dugme prikazuje oznaku veze ka PDF-u (na primer „PDF”) umesto „Listaj”. Važi samo kada je veza ka PDF-u zamenjena."

@@ -63,3 +63,23 @@ msgstr "Цел екран"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Овој PDF има {pages} страници; режимот на прелистување е ограничен на {limit}. Користете го прегледувачот на PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Врска до PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Замени ја врската до PDF со копчето за прелистување"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Страниците на книгата и поглавјата тогаш нудат само режим на прелистување. PDF прегледувачот останува на еден клик, преку „Прикажи како PDF“ во режимот на прелистување."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Задржи ја ознаката на врската до PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Копчето ја прикажува ознаката на врската до PDF (на пример „PDF“) наместо „Прелистај“. Важи само кога врската до PDF е заменета."

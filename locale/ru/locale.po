@@ -63,3 +63,23 @@ msgstr "Полноэкранный режим"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "В этом PDF {pages} страниц; режим перелистывания ограничен {limit}. Используйте просмотрщик PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Ссылка на PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Заменить ссылку на PDF кнопкой листания"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Страницы книги и глав тогда предлагают только режим листания. Просмотр PDF остаётся в одном клике — через «Открыть как PDF» в режиме листания."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Сохранить подпись ссылки на PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Кнопка показывает подпись ссылки на PDF (например, «PDF») вместо «Листать». Действует, только когда ссылка на PDF заменена."

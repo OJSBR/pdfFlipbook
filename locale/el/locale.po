@@ -63,3 +63,23 @@ msgstr "Πλήρης οθόνη"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Αυτό το PDF έχει {pages} σελίδες· η λειτουργία ξεφυλλίσματος περιορίζεται σε {limit}. Χρησιμοποιήστε τον προβολέα PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Σύνδεσμος PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Αντικατάσταση του συνδέσμου PDF με το κουμπί ξεφυλλίσματος"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Οι σελίδες του βιβλίου και των κεφαλαίων προσφέρουν τότε μόνο τη λειτουργία ξεφυλλίσματος. Η προβολή PDF παραμένει ένα κλικ μακριά, από το «Προβολή ως PDF» στη λειτουργία ξεφυλλίσματος."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Διατήρηση της ετικέτας του συνδέσμου PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Το κουμπί εμφανίζει την ετικέτα του συνδέσμου PDF (για παράδειγμα «PDF») αντί για «Ξεφύλλισμα». Ισχύει μόνο όταν αντικαθίσταται ο σύνδεσμος PDF."

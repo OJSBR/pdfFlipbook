@@ -63,3 +63,23 @@ msgstr "Layar penuh"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "PDF ini memiliki {pages} halaman; mode balik halaman dibatasi hingga {limit}. Gunakan penampil PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Tautan PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Ganti tautan PDF dengan tombol balik halaman"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Halaman buku dan bab kemudian hanya menawarkan mode balik halaman. Penampil PDF tetap berjarak satu klik, melalui “Lihat sebagai PDF” di mode balik halaman."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Pertahankan label tautan PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Tombol menampilkan label tautan PDF (misalnya “PDF”) alih-alih “Balik halaman”. Hanya berlaku jika tautan PDF diganti."

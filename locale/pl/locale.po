@@ -63,3 +63,23 @@ msgstr "Pełny ekran"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Ten PDF ma {pages} stron; tryb przewracania stron jest ograniczony do {limit}. Użyj przeglądarki PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Link do PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Zastąp link do PDF przyciskiem przewracania stron"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Strony książki i rozdziałów oferują wtedy tylko tryb przewracania stron. Przeglądarka PDF pozostaje o jedno kliknięcie, przez „Zobacz jako PDF” w trybie przewracania stron."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Zachowaj etykietę linku do PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Przycisk pokazuje etykietę linku do PDF (na przykład „PDF”) zamiast „Przewracaj strony”. Dotyczy tylko sytuacji, gdy link do PDF jest zastąpiony."

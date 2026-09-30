@@ -63,3 +63,23 @@ msgstr "Teljes képernyő"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Ennek a PDF-nek {pages} oldala van; a lapozós mód {limit} oldalra korlátozott. Használja a PDF-megjelenítőt."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF-hivatkozás"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "A PDF-hivatkozás cseréje a lapozás gombra"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "A könyv és a fejezetek oldalai ekkor csak a lapozó módot kínálják. A PDF-megjelenítő egy kattintásnyira marad, a lapozó mód „Megtekintés PDF-ként” hivatkozásán keresztül."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "A PDF-hivatkozás feliratának megtartása"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "A gomb a PDF-hivatkozás feliratát mutatja (például „PDF”) a „Lapozás” helyett. Csak akkor érvényes, ha a PDF-hivatkozás le van cserélve."

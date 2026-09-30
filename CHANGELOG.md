@@ -6,6 +6,21 @@ version numbers follow the PKP four-part scheme used in `version.xml`.
 
 ## [Unreleased]
 
+## [0.5.0.0] - 2026-09-30
+
+### Added
+- Settings per press: **replace the PDF link with the flipbook button** on the book and chapter
+  pages and, when it is replaced, **keep the label of the PDF link** (and the theme's look for it)
+  instead of *Flip through*. Both off by default: the button still sits next to the PDF link.
+  Links of other formats are never touched, and the PDF viewer stays one click away from
+  *View as PDF* in the flipbook. Translated into the 38 languages of the plugin.
+
+### Fixed
+- **Browsers kept the files of the previous release after an update.** The button script and
+  stylesheet carried `?v={OMP version}`, which does not change when only the plugin is updated,
+  and the reader page loaded its files with no version at all. All of them now carry the plugin
+  version.
+
 ## [0.4.0.0] - 2026-09-15
 
 ### Security

@@ -1,10 +1,10 @@
 # pdfFlipbook — OMP plugin
 
 [![OMP](https://img.shields.io/badge/OMP-3.5-brightgreen)](https://pkp.sfu.ca/omp/)
-[![Version](https://img.shields.io/badge/version-0.4.0.0-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-0.5.0.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OMP 3.5](https://github.com/OJSBR/pdfFlipbook/releases/download/0.4.0.0-omp3.5/pdfFlipbook-0.4.0.0-omp3.5.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OMP 3.5](https://github.com/OJSBR/pdfFlipbook/releases/download/0.5.0.0-omp3.5/pdfFlipbook-0.5.0.0-omp3.5.tar.gz) — or browse all [Releases](../../releases).
 
 **▶️ Live demo:** [Editora UEMG — book with a PDF format](https://ebooks.editora.uemg.br/editora/pt_BR/catalog/book/1)
 
@@ -19,11 +19,13 @@ and a full-viewport flipbook, and can go back to the ordinary PDF at any time.
 
 | Application | Version | Branch | Plugin release |
 |-------------|---------|--------|----------------|
-| OMP | 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 0.4.0.0 |
+| OMP | 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 0.5.0.0 |
 
 ## What it does
 
-- Adds a **Flip through** button next to every PDF on the book page.
+- Adds a **Flip through** button next to every PDF on the book and chapter pages — or, if the
+  press prefers, **in place of** the PDF link, with the flipbook label or with the label of the
+  PDF link itself.
 - Opens a **full-viewport reader** with a two-page spread, page-turn animation, drag and
   keyboard navigation.
 - **Zoom** from 50% to 250%, **full screen**, and a link back to the ordinary PDF view.
@@ -31,7 +33,9 @@ and a full-viewport flipbook, and can go back to the ordinary PDF at any time.
 
 **It never replaces the native viewer.** The flipbook paints pages to `canvas`: there is
 no text selection, no search and no screen-reader access. That is exactly why it is an
-alternative and never the default — the PDF viewer remains the primary click.
+alternative and never the default — out of the box the PDF viewer remains the primary click,
+and even when a press puts the button in place of the PDF link, the viewer and the download
+stay one click away from *View as PDF* in the flipbook.
 
 ## Installation
 
@@ -40,7 +44,15 @@ the branch into `plugins/generic/pdfFlipbook`. Then enable it in the plugin list
 
 ## Configuration
 
-None. The plugin has no settings: it adds a button and answers one extra parameter.
+**Settings → Website → Plugins → PDF Flipbook Reader → Settings**, per press:
+
+| Setting | Default | Effect |
+|---------|---------|--------|
+| Replace the PDF link with the flipbook button | off | The button takes the place of the PDF link on the book and chapter pages, which then offer only the flipbook. Links of other formats (EPUB…) are untouched. |
+| Keep the label of the PDF link | off | With the link replaced, the button shows the label of the PDF link (e.g. *PDF*) and the theme's look for it, instead of *Flip through*. Its tooltip still says it opens the flipbook. No effect while the link is not replaced. |
+
+The link is replaced in the browser, like the button is added: OMP has no hook inside the download
+link template. Without JavaScript the page keeps the ordinary PDF link.
 
 ## How it works (technical)
 
@@ -49,6 +61,10 @@ decides (`leitor=folhear`, the parameter of releases before 0.4.0.0, still works
 registers on `CatalogBookHandler::view` at **normal** sequence — that is, *before*
 `pdfJsViewer`, which registers late — and aborts the hook only when it really takes over. Without the parameter it does nothing and the native viewer runs untouched.
 No core patching, and the PKP plugin stays enabled.
+
+**Cache of the plugin's files.** PKP appends `?v={OMP version}` to asset URLs, which does not
+change when only a plugin is updated. The button script, its stylesheet and every file of the
+reader carry `?v={plugin version}` instead, so an update reaches readers' browsers at once.
 
 **Rendering.** StPageFlip does not read PDF. PDF.js rasterises each page to a canvas and
 StPageFlip mounts those as sheets. Both libraries are **vendored** in `lib/` — no CDN:
@@ -73,11 +89,13 @@ and points at the PDF viewer.
 
 ## Tests
 
-- **PHPUnit** (`tests/*Test.php`, on `PKP\tests\PKPTestCase`, 20 tests): when the flipbook takes
+- **PHPUnit** (`tests/*Test.php`, on `PKP\tests\PKPTestCase`, 25 tests): when the flipbook takes
   over (only a PDF, only with the parameter, never EPUB, audio or an empty type), links with the
   parameter of earlier releases, the reader page (core footer hook kept, no inline script, every
-  URL escaped), PDF.js never evaluating code from the file, the plugin class against the installed
-  PKP, the 38 translations and the templates. From the installation root:
+  URL escaped, every file stamped with the plugin version), PDF.js never evaluating code from the
+  file, the settings (posted through the form, read back from `plugin_settings`, and handed to the
+  page — an unticked box turns a setting off, keeping the label alone changes nothing), the plugin
+  classes against the installed PKP, the 38 translations and the templates. From the installation root:
 
   ```bash
   lib/pkp/lib/vendor/bin/phpunit --configuration lib/pkp/tests/phpunit.xml --no-coverage "$PWD/plugins/generic/pdfFlipbook/tests"
@@ -85,17 +103,18 @@ and points at the PDF viewer.
 
 - **Cypress** (`cypress/tests/functional/PdfFlipbook.cy.js`, run by
   [pkp-github-actions](https://github.com/pkp/pkp-github-actions) on OMP on every push): enables
-  the plugin. With `pdfBookPage` (the path of a book page with an available PDF format) it also
+  the plugin, saves the settings in the modal and reads them back. With `pdfBookPage` (the path of a book page with an available PDF format) it also
   checks the button **next to** the ordinary PDF link, pages actually rendering, navigation, zoom
-  (it destroys and rebuilds StPageFlip, which once left a blank screen with no console error), the
-  way back, and a link with `leitor=folhear`. Those fail with the hook off.
+  (it destroys and rebuilds StPageFlip, which once left a blank screen with no console error),
+  the way back, a link with `leitor=folhear`, and the PDF link replaced by the button (with each
+  label, other formats kept) and then put back. Those fail with the hook off.
 
   ```bash
   npx cypress run --config specPattern='plugins/generic/pdfFlipbook/cypress/tests/functional/*.cy.js' \
     --env contextPath=<press>,adminUser=<user>,adminPassword=<password>,pdfBookPage=index.php/<press>/catalog/book/1
   ```
 
-- Verified on OMP 3.5.0.3 with a published book.
+- Verified on OMP 3.5.0.5 with a published book.
 
 Tests are kept in the repository and are not part of the release package.
 
@@ -139,18 +158,22 @@ flipbook em tela cheia, e pode voltar ao PDF comum a qualquer momento.
 
 | Aplicação | Versão | Branch | Release do plugin |
 |-----------|--------|--------|-------------------|
-| OMP | 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 0.4.0.0 |
+| OMP | 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 0.5.0.0 |
 
 ### O que faz
 
-- Botão **Folhear** ao lado de cada PDF na página do livro.
+- Botão **Folhear** ao lado de cada PDF nas páginas do livro e dos capítulos — ou, se a editora
+  preferir, **no lugar** do link do PDF, com o rótulo do folhear ou com o rótulo do próprio link
+  do PDF.
 - **Leitor em tela cheia** com dupla de páginas, animação de virada, arrasto e teclado.
 - **Zoom** de 50% a 250%, **tela cheia** e link de volta para o PDF comum.
 - Recalcula o tamanho das folhas ao redimensionar a janela ou girar o aparelho.
 
 **Ele nunca substitui o visualizador nativo.** O flipbook desenha as páginas em `canvas`:
 não há seleção de texto, busca nem leitura por leitor de tela. É por isso que ele é
-alternativa e nunca o padrão — o PDF continua sendo o clique principal.
+alternativa e nunca o padrão — de fábrica o PDF continua sendo o clique principal e, mesmo quando
+a editora põe o botão no lugar do link do PDF, o visualizador e o download ficam a um clique, pelo
+*Ver como PDF* do folhear.
 
 ### Instalação
 
@@ -159,7 +182,15 @@ a branch em `plugins/generic/pdfFlipbook`. Depois ative na lista de plugins.
 
 ### Configuração
 
-Nenhuma. O plugin não tem configurações: acrescenta um botão e responde a um parâmetro.
+**Configurações → Website → Plugins → Leitor Folhear (flipbook) de PDF → Configurações**, por editora:
+
+| Opção | Padrão | Efeito |
+|-------|--------|--------|
+| Substituir o link do PDF pelo botão do modo folhear | desligada | O botão toma o lugar do link do PDF nas páginas do livro e dos capítulos, que passam a oferecer só o folhear. Links de outros formatos (EPUB…) ficam como estão. |
+| Manter o rótulo do link do PDF | desligada | Com o link substituído, o botão mostra o rótulo do link do PDF (ex.: *PDF*) e a aparência que o tema dá a ele, em vez de *Folhear*. A dica ao passar o mouse continua dizendo que abre o folhear. Sem efeito enquanto o link não é substituído. |
+
+A troca é feita no navegador, como o botão já era: o OMP não tem hook dentro do template do link
+de download. Sem JavaScript, a página mantém o link comum do PDF.
 
 ### Como funciona (técnico)
 
@@ -168,6 +199,11 @@ Nenhuma. O plugin não tem configurações: acrescenta um botão e responde a um
 plugin se registra no hook `CatalogBookHandler::view` em sequência **normal** — antes do
 `pdfJsViewer`, que é tardio — e só interrompe o hook quando realmente assume. Sem o parâmetro, não faz nada e o visualizador nativo segue intacto. Sem patch no
 núcleo e sem desligar o plugin do PKP.
+
+**Cache dos arquivos do plugin.** O PKP acrescenta `?v={versão do OMP}` aos endereços dos
+arquivos, e isso não muda quando só o plugin é atualizado. O script do botão, a folha de estilo e
+todos os arquivos do leitor levam `?v={versão do plugin}`, para a atualização chegar ao navegador
+do leitor na hora.
 
 **Renderização.** O StPageFlip não lê PDF: o PDF.js rasteriza cada página em canvas e o
 StPageFlip monta as folhas. As duas bibliotecas são **vendorizadas** em `lib/`, sem CDN: PDF.js
@@ -192,15 +228,18 @@ aponta o visualizador de PDF.
 
 ### Testes
 
-PHPUnit em `tests/` (sobre `PKP\tests\PKPTestCase`, 20 testes) e Cypress em
+PHPUnit em `tests/` (sobre `PKP\tests\PKPTestCase`, 25 testes) e Cypress em
 `cypress/tests/functional/` (rodado pelo [pkp-github-actions](https://github.com/pkp/pkp-github-actions)
 no OMP a cada push), com os comandos da seção em inglês. A suíte cobre quando o folhear assume o
 arquivo, os links com o parâmetro das versões anteriores, a página do leitor (hook de rodapé do
-núcleo, nenhum script inline, URLs escapadas), o PDF.js sem executar código do arquivo, a classe do
-plugin contra o PKP instalado, as 38 traduções e os templates. Com `pdfBookPage`, o Cypress confere o
-botão ao lado do link de PDF, as páginas desenhadas, a navegação, o zoom e o link de voltar.
+núcleo, nenhum script inline, URLs escapadas, arquivos com a versão do plugin), o PDF.js sem executar código do arquivo, as
+configurações (enviadas pelo formulário, lidas de volta de `plugin_settings` e entregues à página —
+caixa desmarcada desliga, manter o rótulo sozinho não muda nada), as classes do plugin contra o PKP
+instalado, as 38 traduções e os templates. O Cypress salva as configurações no modal e as lê de volta;
+com `pdfBookPage`, confere o botão ao lado do link de PDF, as páginas desenhadas, a navegação, o zoom,
+o link de voltar e o link do PDF substituído pelo botão (com cada rótulo) e depois restaurado.
 
-Verificado no OMP 3.5.0.3 com um livro publicado.
+Verificado no OMP 3.5.0.5 com um livro publicado.
 
 Os testes ficam no repositório e não fazem parte do pacote da release.
 

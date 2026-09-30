@@ -63,3 +63,23 @@ msgstr "Pantaila osoa"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "PDF honek {pages} orri ditu; orriak pasatzeko modua {limit}-era mugatuta dago. Erabili PDF ikustailea."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDFaren esteka"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Ordeztu PDFaren esteka orriak pasatzeko botoiarekin"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Liburuaren eta kapituluen orriek orriak pasatzeko modua soilik eskainiko dute. PDF ikustailea klik batera dago, orriak pasatzeko moduko «Ikusi PDF gisa» estekatik."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Mantendu PDFaren estekaren etiketa"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Botoiak PDFaren estekaren etiketa erakusten du (adibidez, «PDF») «Orriak pasatu»-ren ordez. PDFaren esteka ordezten denean bakarrik aplikatzen da."

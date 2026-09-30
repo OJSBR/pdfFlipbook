@@ -63,3 +63,23 @@ msgstr "Celá obrazovka"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Tento PDF má {pages} stránek; režim listování je omezen na {limit}. Použijte prohlížeč PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Odkaz na PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Nahradit odkaz na PDF tlačítkem listování"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Stránky knihy a kapitol pak nabízejí jen režim listování. Prohlížeč PDF zůstává o jedno kliknutí dál, přes „Zobrazit jako PDF“ v režimu listování."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Zachovat popisek odkazu na PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Tlačítko zobrazí popisek odkazu na PDF (například „PDF“) místo „Listovat“. Platí jen tehdy, když je odkaz na PDF nahrazen."

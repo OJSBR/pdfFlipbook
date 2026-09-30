@@ -63,3 +63,23 @@ msgstr "ملء الشاشة"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "يحتوي ملف PDF هذا على {pages} صفحة؛ وضع تقليب الصفحات محدود بـ {limit}. يُرجى استخدام عارض PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "رابط PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "استبدال رابط PDF بزر التقليب"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "تعرض صفحات الكتاب والفصول حينئذٍ وضع التقليب فقط. يبقى عارض PDF على بُعد نقرة واحدة، من «عرض كملف PDF» في وضع التقليب."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "الإبقاء على تسمية رابط PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "يعرض الزر تسمية رابط PDF (مثل «PDF») بدلًا من «تقليب». لا ينطبق إلا عند استبدال رابط PDF."

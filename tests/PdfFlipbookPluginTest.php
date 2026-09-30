@@ -65,6 +65,20 @@ class PdfFlipbookPluginTest extends PKPTestCase
         }
     }
 
+    public function testThePluginFilesCarryThePluginVersion(): void
+    {
+        // Without it, browsers keep the files of the previous release after an update.
+        $template = $this->file('templates/flipbook.tpl');
+        preg_match_all('/\{\$pluginUrl\|escape\}\/[^"]+/', $template, $matches);
+        $this->assertCount(5, $matches[0]);
+        foreach ($matches[0] as $url) {
+            $this->assertStringEndsWith("?v={\$assetVersion|escape:'url'}", $url);
+        }
+        $plugin = $this->file('PdfFlipbookPlugin.php');
+        $this->assertStringContainsString("'/js/button.js' . \$stamp", $plugin);
+        $this->assertStringContainsString("'/styles/button.css' . \$stamp", $plugin);
+    }
+
     public function testPdfJsNeverEvaluatesCodeFromThePdf(): void
     {
         // CVE-2024-4367: PDF.js before 4.2.67 can run script from a crafted font when eval is allowed.

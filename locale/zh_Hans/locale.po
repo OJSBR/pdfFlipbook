@@ -63,3 +63,23 @@ msgstr "全屏"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "此 PDF 共 {pages} 页；翻页模式上限为 {limit} 页，请使用 PDF 阅读器。"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF 链接"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "用翻阅按钮替换 PDF 链接"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "图书和章节页面将只提供翻阅模式。在翻阅模式中通过“以 PDF 查看”，一次点击即可打开 PDF 阅读器。"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "保留 PDF 链接的标签"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "按钮显示 PDF 链接的标签（例如“PDF”），而不是“翻阅”。仅在替换 PDF 链接时生效。"

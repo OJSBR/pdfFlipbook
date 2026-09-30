@@ -26,6 +26,7 @@ class PluginTest extends PKPTestCase
     {
         return [
             \APP\plugins\generic\pdfFlipbook\PdfFlipbookPlugin::class,
+            \APP\plugins\generic\pdfFlipbook\PdfFlipbookSettingsForm::class,
         ];
     }
 

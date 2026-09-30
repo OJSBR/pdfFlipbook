@@ -63,3 +63,23 @@ msgstr "Toàn màn hình"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "PDF này có {pages} trang; chế độ lật trang giới hạn ở {limit}. Vui lòng dùng trình xem PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Liên kết PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Thay liên kết PDF bằng nút lật trang"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Khi đó trang sách và trang chương chỉ còn chế độ lật trang. Trình xem PDF vẫn cách một cú nhấp, từ “Xem dạng PDF” trong chế độ lật trang."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Giữ nhãn của liên kết PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Nút hiển thị nhãn của liên kết PDF (ví dụ “PDF”) thay cho “Lật trang”. Chỉ áp dụng khi liên kết PDF được thay thế."

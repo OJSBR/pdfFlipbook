@@ -17,7 +17,7 @@
 	<title>{$submissionFile->getLocalizedData('name')|escape}</title>
 	{load_header context="frontend" headers=$headers}
 	{load_stylesheet context="frontend" stylesheets=$stylesheets}
-	<link rel="stylesheet" href="{$pluginUrl|escape}/styles/flipbook.css" type="text/css" />
+	<link rel="stylesheet" href="{$pluginUrl|escape}/styles/flipbook.css?v={$assetVersion|escape:'url'}" type="text/css" />
 </head>
 <body class="pkp_page_{$requestedPage|escape} pkp_op_{$requestedOp|escape} pdf_flipbook">
 
@@ -49,7 +49,7 @@
 	<div class="flip_area">
 		<div id="flip_book"
 			data-pdf-url="{$pdfUrl|escape}"
-			data-worker-url="{$pluginUrl|escape}/lib/pdfjs/pdf.worker.js"
+			data-worker-url="{$pluginUrl|escape}/lib/pdfjs/pdf.worker.js?v={$assetVersion|escape:'url'}"
 			data-page-limit="{$pageLimit|escape}"
 			data-text-error="{"plugins.generic.pdfFlipbook.error"|translate|escape}"
 			data-text-of="{"plugins.generic.pdfFlipbook.of"|translate|escape}"
@@ -58,9 +58,9 @@
 		<div id="flip_status" class="flip_status">{translate key="plugins.generic.pdfFlipbook.loading"}</div>
 	</div>
 
-	<script src="{$pluginUrl|escape}/lib/pdfjs/pdf.js"></script>
-	<script src="{$pluginUrl|escape}/lib/page-flip/page-flip.js"></script>
-	<script src="{$pluginUrl|escape}/js/flipbook.js"></script>
+	<script src="{$pluginUrl|escape}/lib/pdfjs/pdf.js?v={$assetVersion|escape:'url'}"></script>
+	<script src="{$pluginUrl|escape}/lib/page-flip/page-flip.js?v={$assetVersion|escape:'url'}"></script>
+	<script src="{$pluginUrl|escape}/js/flipbook.js?v={$assetVersion|escape:'url'}"></script>
 	{call_hook name="Templates::Common::Footer::PageFooter"}
 </body>
 </html>

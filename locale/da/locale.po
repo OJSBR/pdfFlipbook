@@ -63,3 +63,23 @@ msgstr "Fuld skærm"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Denne PDF har {pages} sider; bladretilstand er begrænset til {limit}. Brug PDF-fremviseren."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF-link"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Erstat PDF-linket med knappen Bladr"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Bogens og kapitlernes sider tilbyder så kun bladremodus. PDF-fremviseren er stadig et klik væk, via »Vis som PDF« i bladremodus."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Bevar PDF-linkets etiket"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Knappen viser PDF-linkets etiket (for eksempel »PDF«) i stedet for »Bladr«. Gælder kun, når PDF-linket erstattes."

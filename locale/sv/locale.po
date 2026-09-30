@@ -63,3 +63,23 @@ msgstr "Helskärm"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Denna PDF har {pages} sidor; bläddringsläget är begränsat till {limit}. Använd PDF-visaren."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF-länk"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Ersätt PDF-länken med knappen Bläddra"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Bok- och kapitelsidorna erbjuder då bara bläddringsläget. PDF-visaren finns kvar ett klick bort, via ”Visa som PDF” i bläddringsläget."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Behåll PDF-länkens etikett"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Knappen visar PDF-länkens etikett (till exempel ”PDF”) i stället för ”Bläddra”. Gäller bara när PDF-länken ersätts."

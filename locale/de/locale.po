@@ -49,3 +49,18 @@ msgstr "Vollbild"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Dieses PDF hat {pages} Seiten; der Blättermodus ist auf {limit} begrenzt. Bitte nutzen Sie die PDF-Anzeige."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "PDF-Link"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Den PDF-Link durch die Blättern-Schaltfläche ersetzen"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Die Buch- und Kapitelseiten bieten dann nur noch den Blättermodus an. Der PDF-Viewer bleibt einen Klick entfernt, über „Als PDF anzeigen“ im Blättermodus."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Die Beschriftung des PDF-Links beibehalten"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Die Schaltfläche zeigt die Beschriftung des PDF-Links (zum Beispiel „PDF“) statt „Blättern“. Gilt nur, wenn der PDF-Link ersetzt wird."

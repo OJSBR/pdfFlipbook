@@ -49,3 +49,18 @@ msgstr "Pantalla completa"
 
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "Este PDF tiene {pages} páginas; el modo de paso de páginas está limitado a {limit}. Use el visor de PDF."
+
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Enlace del PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Sustituir el enlace del PDF por el botón de hojear"
+
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Las páginas del libro y de los capítulos ofrecen entonces solo el modo hojear. El visor de PDF sigue a un clic, desde «Ver como PDF» en el modo hojear."
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Mantener la etiqueta del enlace del PDF"
+
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "El botón muestra la etiqueta del enlace del PDF (por ejemplo, «PDF») en lugar de «Hojear». Solo se aplica cuando se sustituye el enlace del PDF."

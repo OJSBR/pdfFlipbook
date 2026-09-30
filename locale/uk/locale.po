@@ -63,3 +63,23 @@ msgstr "Повний екран"
 #, fuzzy
 msgid "plugins.generic.pdfFlipbook.tooLarge"
 msgstr "У цьому PDF {pages} сторінок; режим гортання обмежено до {limit}. Скористайтеся переглядачем PDF."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.pdfLink"
+msgstr "Посилання на PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink"
+msgstr "Замінити посилання на PDF кнопкою гортання"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.replacePdfLink.description"
+msgstr "Сторінки книги й розділів тоді пропонують лише режим гортання. Переглядач PDF лишається за один клік — через «Переглянути як PDF» у режимі гортання."
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel"
+msgstr "Зберегти підпис посилання на PDF"
+
+#, fuzzy
+msgid "plugins.generic.pdfFlipbook.settings.keepPdfLabel.description"
+msgstr "Кнопка показує підпис посилання на PDF (наприклад, «PDF») замість «Гортати». Діє лише тоді, коли посилання на PDF замінено."
